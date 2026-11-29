@@ -649,7 +649,7 @@
     <section class="hero-box">
       <div>
         <span class="hero-badge">الشيخ للأنظمة الأمنية والحلول الذكية</span>
-        <h1>حلول ذكية، أنظمة أمنية، أجهزة كمبيوتر وشاشات، وديكور المنزل في مصر</h1>
+        <h1>حلول ذكية، أنظمة أمنية، أجهزة كمبيوتر وشاشات ، حلول وتقنيات السيارات ،وديكور المنزل</h1>
         <p>
           تصفح جميع أقسام المتجر ومنتجاتنا المتنوعة في مكان واحد، أو اختر أي قسم بالأعلى لاستعراض منتجاته منفردة
           مع شحن موحد لجميع محافظات مصر بقيمة 100 ج.م.
@@ -717,6 +717,14 @@
         <div class="products-row" id="grid-computers"></div>
       </section>
 
+      <section class="store-section" id="sec-decor">
+        <div class="section-header">
+          <h2 class="section-title">حلول وتقنيات السيارات</h2>
+          <button type="button" class="btn btn-outline view-single-cat" data-cat="حلول وتقنيات السيارات">عرض هذا القسم فقط</button>
+        </div>
+        <div class="products-row" id="grid-decor"></div>
+      </section>
+      
       <section class="store-section" id="sec-decor">
         <div class="section-header">
           <h2 class="section-title">ديكور المنزل</h2>
@@ -799,7 +807,7 @@
       <div>
         <div class="footer-title">الشيخ للأنظمة الأمنية والحلول الذكية</div>
         <p style="font-size:0.85rem;">
-          متجر متخصص في الحلول الذكية، أنظمة الأمن وكاميرات المراقبة، أجهزة الكمبيوتر والشاشات، وديكور المنزل في مصر.
+          متجر متخصص في الحلول الذكية، أنظمة الأمن وكاميرات المراقبة، أجهزة الكمبيوتر والشاشات، حلول وتقنيات السيارات ، وديكور المنزل .
         </p>
         <div class="legal-meta-box">
           <div>الاسم التجاري: الشيخ</div>
@@ -1196,6 +1204,7 @@
       'الحلول الذكية',
       'أنظمة الأمن',
       'أجهزة الكمبيوتر والشاشات والإكسسوارات',
+      'حلول وتقنيات السيارات',
       'ديكور المنزل'
     ];
 
@@ -1344,6 +1353,7 @@
       if (c.includes('ذكي') || c.includes('سمارت')) return 'الحلول الذكية';
       if (c.includes('أمن') || c.includes('كاميرا') || c.includes('مراقبة')) return 'أنظمة الأمن';
       if (c.includes('كمبيوتر') || c.includes('إكسسوار') || c.includes('شاش') || c.includes('لاب')) return 'أجهزة الكمبيوتر والشاشات والإكسسوارات';
+      if (c.includes('سيارة')) return 'حلول وتقنيات السيارات';      
       if (c.includes('ديكور')) return 'ديكور المنزل';
       return c;
     }
@@ -1497,6 +1507,7 @@
         'الحلول الذكية': [],
         'أنظمة الأمن': [],
         'أجهزة الكمبيوتر والشاشات والإكسسوارات': [],
+        'حلول وتقنيات السيارات': []
         'ديكور المنزل': []
       };
       const extras = {};
@@ -1521,6 +1532,7 @@
       fillGrid('grid-smart', byCat['الحلول الذكية']);
       fillGrid('grid-security', byCat['أنظمة الأمن']);
       fillGrid('grid-computers', byCat['أجهزة الكمبيوتر والشاشات والإكسسوارات']);
+      fillGrid('grid-decor', byCat['حلول وتقنيات السيارات']);
       fillGrid('grid-decor', byCat['ديكور المنزل']);
 
       const extraKeys = Object.keys(extras);
