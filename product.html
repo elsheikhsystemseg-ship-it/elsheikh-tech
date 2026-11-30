@@ -785,7 +785,7 @@
           </ul>
           <h4>3. مدة ورسوم الشحن</h4>
           <ul>
-            <li><strong>رسوم الشحن الثابتة:</strong> 100 جنيه مصري (تُطبق على الطلبات وفق السياسة المعتمدة؛ وفي حال وجود أي تكلفة إضافية استثنائية نتيجة حجم المنتج أو طبيعة المنطقة النائية، يتم إبلاغ العميل بها مسبقاً قبل تنفيذ عملية الشحن).</li>
+            <li><strong>رسوم الشحن :</strong> 150 جنيه مصري (تُطبق على الطلبات وفق السياسة المعتمدة؛ وفي حال وجود أي تكلفة إضافية استثنائية نتيجة حجم المنتج أو طبيعة المنطقة النائية، يتم إبلاغ العميل بها مسبقاً قبل تنفيذ عملية الشحن).</li>
             <li><strong>مدة التوصيل داخل محافظة القاهرة:</strong> من 3 إلى 5 أيام عمل.</li>
             <li><strong>مدة التوصيل لباقي المحافظات:</strong> من 5 إلى 7 أيام عمل.</li>
             <li>قد تتأثر مواعيد التسليم خلال العطلات الرسمية أو الظروف الجوية أو الظروف التشغيلية الخارجة عن الإرادة.</li>
@@ -1205,7 +1205,7 @@
         'مرحباً الشيخ للأنظمة الأمنية والحلول الذكية، أرغب في إتمام الطلب التالي:',
         ...lines,
         `المجموع الفرعي: ${formatEGP(subtotal)}`,
-        `الشحن الثابت: ${formatEGP(SHIPPING_FEE)}`,
+        `الشحن : ${formatEGP(SHIPPING_FEE)}`,
         `الإجمالي: ${formatEGP(total)}`
       ].join('\n');
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -1221,7 +1221,7 @@
         `الكمية: ${qty}`,
         `سعر الوحدة: ${formatEGP(unitPrice)}`,
         `المجموع الفرعي: ${formatEGP(subtotal)}`,
-        `الشحن الثابت: ${formatEGP(SHIPPING_FEE)}`,
+        `الشحن : ${formatEGP(SHIPPING_FEE)}`,
         `الإجمالي: ${formatEGP(total)}`
       ].join('\n');
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -1268,7 +1268,7 @@
           <strong>${formatEGP(subtotal)}</strong>
         </div>
         <div class="summary-line">
-          <span>الشحن الثابت</span>
+          <span>الشحن </span>
           <strong>${formatEGP(SHIPPING_FEE)}</strong>
         </div>
         <div class="summary-total">
