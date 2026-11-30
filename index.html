@@ -217,48 +217,12 @@
       color: #fff;
     }
 
-    .hero-box {
-      margin: 18px 0;
-      background: linear-gradient(125deg, #09192e 0%, #0f294a 55%, #1e3a8a 100%);
-      color: #fff;
-      border-radius: 16px;
-      padding: 26px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-      box-shadow: 0 8px 24px rgba(9, 25, 46, 0.14);
-    }
-
-    .hero-badge {
-      display: inline-block;
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 3px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .hero-box h1 {
-      font-size: 1.45rem;
-      font-weight: 900;
-      margin-bottom: 6px;
-    }
-
-    .hero-box p {
-      color: #dbeafe;
-      font-size: 0.92rem;
-      max-width: 680px;
-    }
-
     .categories-bar-box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
+      margin-top: 18px;
       margin-bottom: 22px;
     }
 
@@ -385,34 +349,6 @@
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin-top: 8px;
-    }
-
-    .promo-strip {
-      background: linear-gradient(90deg, #0f294a 0%, #1e293b 100%);
-      color: #fff;
-      border-radius: 14px;
-      padding: 20px 22px;
-      margin: 24px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .promo-strip.warm {
-      background: linear-gradient(90deg, #78350f 0%, #b45309 100%);
-    }
-
-    .promo-strip h3 {
-      font-size: 1.15rem;
-      font-weight: 900;
-      margin-bottom: 4px;
-    }
-
-    .promo-strip p {
-      font-size: 0.88rem;
-      color: #f1f5f9;
     }
 
     .floating-wa {
@@ -649,19 +585,6 @@
   </header>
 
   <main class="container">
-    <section class="hero-box">
-      <div>
-        <span class="hero-badge">الشيخ للأنظمة الأمنية والحلول الذكية</span>
-        <h1>حلول ذكية، أنظمة أمنية، أجهزة كمبيوتر وشاشات ، حلول وتقنيات السيارات ،وديكور المنزل</h1>
-        <p>
-          تصفح جميع أقسام المتجر ومنتجاتنا المتنوعة في مكان واحد، أو اختر أي قسم بالأعلى لاستعراض منتجاته منفردة
-          .
-        </p>
-      </div>
-      <div>
-        <button id="showAllMainBtn" class="btn btn-accent" type="button">عرض كل الأقسام والمنتجات</button>
-      </div>
-    </section> 
     <section class="categories-bar-box">
       <div class="section-header">
         <h2 class="section-title">تصفّح حسب القسم</h2>
@@ -687,28 +610,12 @@
         <div class="products-row" id="grid-smart"></div>
       </section>
 
-      <section class="promo-strip">
-        <div>
-          <h3>أنظمة مراقبة وأمان متكاملة للمنازل والشركات</h3>
-          <p>كاميرات مراقبة عالية الدقة، أجهزة تسجيل NVR وDVR،وأنظمة إنذار وتحكم حديثة .</p>
-        </div>
-        <button type="button" class="btn btn-accent view-single-cat" data-cat="أنظمة الأمن">تصفح أنظمة الأمن</button>
-      </section>
-
       <section class="store-section" id="sec-security">
         <div class="section-header">
           <h2 class="section-title">أنظمة الأمن</h2>
           <button type="button" class="btn btn-outline view-single-cat" data-cat="أنظمة الأمن">عرض هذا القسم فقط</button>
         </div>
         <div class="products-row" id="grid-security"></div>
-      </section>
-
-      <section class="promo-strip warm">
-        <div>
-          <h3>أجهزة الكمبيوتر والشاشات وديكور المنزل العصري</h3>
-          <p>تشكيلة مميزة من الشاشات وأجهزة الكمبيوتر ولمسات الديكور المنزلي.</p>
-        </div>
-        <button type="button" class="btn btn-outline view-single-cat" data-cat="أجهزة الكمبيوتر والشاشات والإكسسوارات">استكشف الأجهزة</button>
       </section>
 
       <section class="store-section" id="sec-computers">
@@ -1594,11 +1501,14 @@
       updateView();
     });
 
-    document.getElementById('showAllMainBtn').addEventListener('click', () => {
-      searchInput.value = '';
-      searchTerm = '';
-      selectCategory('ALL');
-    });
+    const showAllMainBtn = document.getElementById('showAllMainBtn');
+    if (showAllMainBtn) {
+      showAllMainBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchTerm = '';
+        selectCategory('ALL');
+      });
+    }
 
     document.getElementById('backToSectionsBtn').addEventListener('click', () => {
       searchInput.value = '';
