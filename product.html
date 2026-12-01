@@ -655,6 +655,39 @@
       line-height: 1.7;
     }
 
+    /* الملاحظة الرابعة: شعار كلمة «الشيخ» في الفوتر */
+    .footer-sheikh-mark {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 14px;
+      padding: 12px 20px;
+      margin-bottom: 10px;
+      transition: 0.2s ease;
+    }
+
+    .footer-sheikh-mark:hover {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-sheikh-word {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #fbbf24;
+      line-height: 1.2;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-sheikh-sub {
+      font-size: 0.74rem;
+      color: #e2e8f0;
+      font-weight: 700;
+    }
+
     .footer-bottom {
       text-align: center;
       color: #94a3b8;
@@ -719,6 +752,10 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
+          <a href="index.html" class="footer-sheikh-mark" title="الشيخ">
+            <span class="footer-sheikh-word">الشيخ</span>
+            <span class="footer-sheikh-sub">للأنظمة الأمنية والحلول الذكية</span>
+          </a>
           <h4>الشيخ للأنظمة الأمنية والحلول الذكية</h4>
           <p>
             متجر إلكتروني متخصص في الحلول الذكية، أنظمة الأمن وكاميرات المراقبة، أجهزة الكمبيوتر والشاشات، وديكور المنزل في مصر.
@@ -1355,6 +1392,7 @@
           id: (obj.id || `prod-${index + 1}`).trim(),
           title: (obj.title || '').trim(),
           category: (obj.category || '').trim(),
+          sub_category: (obj.sub_category || '').trim(),
           price: numericPrice,
           short_spec: (obj.short_spec || '').trim(),
           warranty: (obj.warranty || '').trim(),
