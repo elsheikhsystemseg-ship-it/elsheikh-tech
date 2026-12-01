@@ -1565,16 +1565,23 @@ function formatEGP(val) {
       updateCartUI();
     }
 
-    function updateCartUI() {
+function updateCartUI() {
       cartBadge.textContent = cart.reduce((s, i) => s + i.qty, 0);
       const cartList = document.getElementById('cartList');
       if (!cart.length) {
         cartList.innerHTML = `<p style="text-align:center; color:var(--muted); padding:14px 0;">السلة فارغة حالياً.</p>`;
         document.getElementById('subTotalVal').textContent = formatEGP(0);
-document.getElementById('grandTotalVal').textContent = formatEGP(0);
+        document.getElementById('grandTotalVal').textContent = formatEGP(0);
         const shippingEl = document.getElementById('shippingFeeVal');
         if (shippingEl) shippingEl.textContent = formatEGP(0);
         return;
+      }
+      const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('subTotalVal').textContent = formatEGP(sub);
+      document.getElementById('grandTotalVal').textContent = formatEGP(sub + SHIPPING_FEE);
+      const shippingEl = document.getElementById('shippingFeeVal');
+      if (shippingEl) shippingEl.textContent = formatEGP(SHIPPING_FEE);
+    }        return;
       }
 const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
       document.getElementById('subTotalVal').textContent = formatEGP(sub);
