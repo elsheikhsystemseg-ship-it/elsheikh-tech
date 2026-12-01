@@ -920,7 +920,7 @@
 
       <div style="margin-top:12px; background:#f8fafc; padding:12px; border-radius:10px; font-size:0.9rem;">
         <div style="display:flex; justify-content:space-between;"><span>المجموع الفرعي:</span><strong id="subTotalVal">0 ج.م</strong></div>
-        <div style="display:flex; justify-content:space-between; margin-top:4px;"><span>الشحن:</span><strong>150 ج.م</strong></div>
+<div style="display:flex; justify-content:space-between; margin-top:4px;"><span>الشحن:</span><strong id="shippingFeeVal">150 ج.م</strong></div>
         <div style="display:flex; justify-content:space-between; margin-top:6px; font-size:1rem; color:var(--primary-dark);"><span>الإجمالي النهائي:</span><strong id="grandTotalVal">150 ج.م</strong></div>
       </div>
 
@@ -1429,8 +1429,8 @@
       if (e.target === policyModal) closePolicyModal();
     });
 
-    function formatEGP(val) {
-      return `${Number(val || 0).toLocaleString('ar-EG')} ج.م`;
+function formatEGP(val) {
+      return `${Number(val || 0).toLocaleString('en-US')} ج.م`;
     }
 
     function parseCsvRows(csvText) {
@@ -1571,7 +1571,9 @@
       if (!cart.length) {
         cartList.innerHTML = `<p style="text-align:center; color:var(--muted); padding:14px 0;">السلة فارغة حالياً.</p>`;
         document.getElementById('subTotalVal').textContent = formatEGP(0);
-        document.getElementById('grandTotalVal').textContent = formatEGP(SHIPPING_FEE);
+document.getElementById('grandTotalVal').textContent = formatEGP(SHIPPING_FEE);
+        const shippingEl = document.getElementById('shippingFeeVal');
+        if (shippingEl) shippingEl.textContent = formatEGP(SHIPPING_FEE);
         return;
       }
 
