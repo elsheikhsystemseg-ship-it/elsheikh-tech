@@ -764,7 +764,7 @@
   <header>
     <div class="container header-main">
       <a class="brand-logo" href="index.html">
-        <img src="image/logo.png" alt="الشيخ للأنظمة الأمنية والحلول الذكية" onerror="this.style.display='none'" />
+        <img src="images/logo.png" alt="الشيخ للأنظمة الأمنية والحلول الذكية" onerror="this.style.display='none'" />
         <div>
           <div class="brand-name">الشيخ للأنظمة الأمنية والحلول الذكية</div>
           <div class="brand-tag">متجر إلكتروني</div>
@@ -1557,7 +1557,7 @@ function formatEGP(val) {
         return CATEGORY_CUSTOM_IMAGES[catName];
       }
       const match = allProducts.find(p => normalizeCategory(p.category) === catName && p.images && p.images[0]);
-      return (match && match.images[0]) || 'image/logo.png';
+      return (match && match.images[0]) || 'images/logo.png';
     }
 
     function saveCart() {
@@ -1614,7 +1614,7 @@ function updateCartUI() {
           id: prod.id,
           title: prod.title,
           price: Number(prod.price) || 0,
-          image: (prod.images && prod.images[0]) || 'image/logo.png',
+          image: (prod.images && prod.images[0]) || 'images/logo.png',
           qty: 1
         });
       }
@@ -1639,14 +1639,14 @@ function updateCartUI() {
     }
 
     function productCardHtml(p) {
-      const img = (p.images && p.images[0]) || 'image/logo.png';
+      const img = (p.images && p.images[0]) || 'images/logo.png';
       const cat = normalizeCategory(p.category);
       const subLabel = p.sub_category ? ` • ${p.sub_category}` : '';
       const detailHref = `product.html?id=${encodeURIComponent(p.id)}`;
       return `
         <article class="product-card">
           <a class="product-thumb" href="${detailHref}">
-            <img src="${img}" alt="${p.title}" onerror="this.src='image/logo.png'" />
+            <img src="${img}" alt="${p.title}" onerror="this.src='images/logo.png'" />
           </a>
           <div class="product-content">
             <div class="cat-badge">${cat}${subLabel}</div>
