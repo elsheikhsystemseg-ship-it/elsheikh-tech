@@ -217,13 +217,199 @@
       color: #fff;
     }
 
-    .categories-bar-box {
+    /* الملاحظة الأولى: بانر سلايدر متحرك وشريط صور الأقسام */
+    .hero-slider-box {
+      position: relative;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      border-radius: 16px;
+      overflow: hidden;
+      margin-top: 18px;
+      border: 1px solid var(--border);
+      min-height: 250px;
+    }
+
+    .hero-slide {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 26px 48px;
+      min-height: 250px;
+      color: #fff;
+      flex-wrap: wrap;
+    }
+
+    .hero-slide.active {
+      display: flex;
+    }
+
+    .hero-slide-content {
+      flex: 1 1 320px;
+      max-width: 620px;
+    }
+
+    .hero-slide-badge {
+      display: inline-block;
+      background: rgba(217, 119, 6, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .hero-slide-title {
+      font-size: 1.45rem;
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .hero-slide-desc {
+      font-size: 0.92rem;
+      color: #e2e8f0;
+      margin-bottom: 14px;
+    }
+
+    .hero-slide-media {
+      flex: 0 0 180px;
+      height: 160px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-slide-media img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .hero-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--primary-dark);
+      font-weight: 900;
+      font-size: 1.1rem;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    .hero-arrow.prev { right: 10px; }
+    .hero-arrow.next { left: 10px; }
+
+    .hero-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 5;
+    }
+
+    .hero-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+    }
+
+    .hero-dot.active {
+      background: var(--accent);
+      width: 24px;
+    }
+
+    .category-visual-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+      margin-bottom: 22px;
+    }
+
+    .cat-visual-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
-      margin-top: 18px;
-      margin-bottom: 22px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.2s ease;
+    }
+
+    .cat-visual-card:hover,
+    .cat-visual-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .cat-visual-card img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 4px;
+    }
+
+    .cat-visual-card span {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      text-align: center;
+    }
+
+    /* الملاحظة الثالثة: شريط تصفية فرعية تلقائي حسب sub_category */
+    .subcat-filter-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .subcat-filter-bar.visible {
+      display: flex;
+    }
+
+    .subcat-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.16s ease;
+    }
+
+    .subcat-pill:hover,
+    .subcat-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
     }
 
     .section-header {
@@ -241,32 +427,6 @@
       color: var(--primary-dark);
       border-right: 4px solid var(--accent);
       padding-right: 10px;
-    }
-
-    .cat-chips-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .cat-chip {
-      padding: 9px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.88rem;
-      color: var(--primary-dark);
-      cursor: pointer;
-      transition: 0.18s ease;
-    }
-
-    .cat-chip:hover,
-    .cat-chip.active {
-      border-color: var(--accent);
-      background: var(--accent);
-      color: #fff;
     }
 
     .store-section { margin-bottom: 28px; }
@@ -550,6 +710,39 @@
       color: #e2e8f0;
     }
 
+    /* الملاحظة الرابعة: شعار كلمة «الشيخ» في الفوتر */
+    .footer-sheikh-mark {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 14px;
+      padding: 12px 20px;
+      margin-bottom: 10px;
+      transition: 0.2s ease;
+    }
+
+    .footer-sheikh-mark:hover {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-sheikh-word {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #fbbf24;
+      line-height: 1.2;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-sheikh-sub {
+      font-size: 0.74rem;
+      color: #e2e8f0;
+      font-weight: 700;
+    }
+
     .copyright {
       text-align: center;
       font-size: 0.82rem;
@@ -585,19 +778,63 @@
   </header>
 
   <main class="container">
-    <section class="categories-bar-box">
-      <div class="section-header">
-        <h2 class="section-title">تصفّح حسب القسم</h2>
-        <span style="font-size:0.82rem; color:var(--muted);">اختر قسماً محدداً أو اعرض جميع الأقسام</span>
+    <!-- بانر سلايدر متحرك من 3 شرائح (مؤقتاً بصورة الشيخ لحين تجهيز الصور النهائية) -->
+    <section class="hero-slider-box" id="heroSlider" aria-label="العروض والبانر الرئيسي">
+      <div class="hero-slide active">
+        <div class="hero-slide-content">
+          <span class="hero-slide-badge">الشيخ • شريحة 1</span>
+          <h1 class="hero-slide-title">الشيخ للأنظمة الأمنية والحلول الذكية</h1>
+          <p class="hero-slide-desc">حلول متكاملة للحماية، المنزل الذكي، الشاشات والكمبيوتر، وتقنيات السيارات.</p>
+          <button type="button" class="btn btn-accent" onclick="selectCategory('ALL')">تصفح جميع المنتجات</button>
+        </div>
+        <div class="hero-slide-media">
+          <img src="images/logo.png" alt="الشيخ" />
+        </div>
       </div>
-      <div class="cat-chips-row" id="categoryChipsRow"></div>
+
+      <div class="hero-slide">
+        <div class="hero-slide-content">
+          <span class="hero-slide-badge">الشيخ • شريحة 2</span>
+          <h2 class="hero-slide-title">أنظمة أمان وحلول ذكية لبيتك وعملك</h2>
+          <p class="hero-slide-desc">كاميرات مراقبة وتحكم ذكي ومواصفات عملية مختارة بعناية.</p>
+          <button type="button" class="btn btn-accent" onclick="selectCategory('أنظمة الأمن')">استكشف أنظمة الأمن</button>
+        </div>
+        <div class="hero-slide-media">
+          <img src="images/logo.png" alt="الشيخ" />
+        </div>
+      </div>
+
+      <div class="hero-slide">
+        <div class="hero-slide-content">
+          <span class="hero-slide-badge">الشيخ • شريحة 3</span>
+          <h2 class="hero-slide-title">حلول وتقنيات السيارات وأجهزة الكمبيوتر</h2>
+          <p class="hero-slide-desc">داش كام وتجهيزات ذكية للسيارات وأجهزة وشاشات للمكتب والمنزل.</p>
+          <button type="button" class="btn btn-accent" onclick="selectCategory('حلول وتقنيات السيارات')">حلول وتقنيات السيارات</button>
+        </div>
+        <div class="hero-slide-media">
+          <img src="images/logo.png" alt="الشيخ" />
+        </div>
+      </div>
+
+      <button type="button" class="hero-arrow prev" id="heroPrevBtn" aria-label="الشريحة السابقة">›</button>
+      <button type="button" class="hero-arrow next" id="heroNextBtn" aria-label="الشريحة التالية">‹</button>
+
+      <div class="hero-dots" id="heroDots">
+        <button type="button" class="hero-dot active" data-slide="0" aria-label="شريحة 1"></button>
+        <button type="button" class="hero-dot" data-slide="1" aria-label="شريحة 2"></button>
+        <button type="button" class="hero-dot" data-slide="2" aria-label="شريحة 3"></button>
+      </div>
     </section>
+
+    <!-- شريط صور الأقسام للانتقال المباشر -->
+    <section class="category-visual-strip" id="categoryVisualStrip" aria-label="صور الأقسام"></section>
 
     <section id="filteredSection" class="store-section" style="display:none;">
       <div class="section-header">
         <h2 class="section-title" id="filteredTitle">نتائج التصفية</h2>
         <button id="backToSectionsBtn" class="btn btn-outline" type="button">العودة لعرض كل الأقسام</button>
       </div>
+      <div class="subcat-filter-bar" id="filteredSubcatBar"></div>
       <div class="products-row" id="filteredGrid"></div>
     </section>
 
@@ -607,6 +844,7 @@
           <h2 class="section-title">الحلول الذكية</h2>
           <button type="button" class="btn btn-outline view-single-cat" data-cat="الحلول الذكية">عرض هذا القسم فقط</button>
         </div>
+        <div class="subcat-filter-bar" data-subcat-for="الحلول الذكية"></div>
         <div class="products-row" id="grid-smart"></div>
       </section>
 
@@ -615,6 +853,7 @@
           <h2 class="section-title">أنظمة الأمن</h2>
           <button type="button" class="btn btn-outline view-single-cat" data-cat="أنظمة الأمن">عرض هذا القسم فقط</button>
         </div>
+        <div class="subcat-filter-bar" data-subcat-for="أنظمة الأمن"></div>
         <div class="products-row" id="grid-security"></div>
       </section>
 
@@ -623,6 +862,7 @@
           <h2 class="section-title">أجهزة الكمبيوتر والشاشات</h2>
           <button type="button" class="btn btn-outline view-single-cat" data-cat="أجهزة الكمبيوتر والشاشات والإكسسوارات">عرض هذا القسم فقط</button>
         </div>
+        <div class="subcat-filter-bar" data-subcat-for="أجهزة الكمبيوتر والشاشات والإكسسوارات"></div>
         <div class="products-row" id="grid-computers"></div>
       </section>
 
@@ -631,6 +871,7 @@
           <h2 class="section-title">حلول وتقنيات السيارات</h2>
           <button type="button" class="btn btn-outline view-single-cat" data-cat="حلول وتقنيات السيارات">عرض هذا القسم فقط</button>
         </div>
+        <div class="subcat-filter-bar" data-subcat-for="حلول وتقنيات السيارات"></div>
         <div class="products-row" id="grid-car-tech"></div>
       </section>
       
@@ -639,6 +880,7 @@
           <h2 class="section-title">ديكور المنزل</h2>
           <button type="button" class="btn btn-outline view-single-cat" data-cat="ديكور المنزل">عرض هذا القسم فقط</button>
         </div>
+        <div class="subcat-filter-bar" data-subcat-for="ديكور المنزل"></div>
         <div class="products-row" id="grid-decor"></div>
       </section>
 
@@ -714,6 +956,10 @@
   <footer>
     <div class="container footer-grid">
       <div>
+        <a href="index.html" class="footer-sheikh-mark" title="الشيخ">
+          <span class="footer-sheikh-word">الشيخ</span>
+          <span class="footer-sheikh-sub">للأنظمة الأمنية والحلول الذكية</span>
+        </a>
         <div class="footer-title">الشيخ للأنظمة الأمنية والحلول الذكية</div>
         <p style="font-size:0.85rem;">
           متجر متخصص في الحلول الذكية، أنظمة الأمن وكاميرات المراقبة، أجهزة الكمبيوتر والشاشات، حلول وتقنيات السيارات ، وديكور المنزل .
@@ -1118,22 +1364,43 @@
 
     let allProducts = [];
     let activeCategory = 'ALL';
+    let activeSubCategory = 'ALL';
     let searchTerm = '';
     let cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
 
     const searchInput = document.getElementById('searchInput');
     const topNavCategories = document.getElementById('topNavCategories');
-    const categoryChipsRow = document.getElementById('categoryChipsRow');
+    const categoryVisualStrip = document.getElementById('categoryVisualStrip');
     const orderedSectionsWrap = document.getElementById('orderedSectionsWrap');
     const extraCategoriesWrap = document.getElementById('extraCategoriesWrap');
     const filteredSection = document.getElementById('filteredSection');
     const filteredTitle = document.getElementById('filteredTitle');
+    const filteredSubcatBar = document.getElementById('filteredSubcatBar');
     const filteredGrid = document.getElementById('filteredGrid');
     const cartModal = document.getElementById('cartModal');
     const cartBadge = document.getElementById('cartBadge');
     const policyModal = document.getElementById('policyModal');
     const policyModalTitle = document.getElementById('policyModalTitle');
     const policyModalBody = document.getElementById('policyModalBody');
+
+    /* تحكم السلايدر المتحرك المكون من 3 شرائح */
+    const heroSlides = document.querySelectorAll('#heroSlider .hero-slide');
+    const heroDots = document.querySelectorAll('#heroDots .hero-dot');
+    let currentSlideIdx = 0;
+
+    function showHeroSlide(idx) {
+      if (!heroSlides.length) return;
+      currentSlideIdx = (idx + heroSlides.length) % heroSlides.length;
+      heroSlides.forEach((s, i) => s.classList.toggle('active', i === currentSlideIdx));
+      heroDots.forEach((d, i) => d.classList.toggle('active', i === currentSlideIdx));
+    }
+
+    document.getElementById('heroPrevBtn').addEventListener('click', () => showHeroSlide(currentSlideIdx - 1));
+    document.getElementById('heroNextBtn').addEventListener('click', () => showHeroSlide(currentSlideIdx + 1));
+    heroDots.forEach(dot => {
+      dot.addEventListener('click', () => showHeroSlide(Number(dot.dataset.slide || 0)));
+    });
+    setInterval(() => showHeroSlide(currentSlideIdx + 1), 5000);
 
     function openPolicyModal(key) {
       const item = POLICIES_DATA[key];
@@ -1230,6 +1497,7 @@
           id: (obj.id || `prod-${index + 1}`).trim(),
           title: (obj.title || '').trim(),
           category: (obj.category || '').trim(),
+          sub_category: (obj.sub_category || '').trim(),
           price: numericPrice,
           short_spec: (obj.short_spec || '').trim(),
           warranty: (obj.warranty || '').trim(),
@@ -1269,6 +1537,19 @@
     function getAllCategoriesList() {
       const fromData = allProducts.map(p => normalizeCategory(p.category)).filter(Boolean);
       return [...new Set([...CORE_CATEGORIES, ...fromData])];
+    }
+
+    function getSubCategoriesForCategory(catName) {
+      const list = allProducts
+        .filter(p => normalizeCategory(p.category) === catName)
+        .map(p => String(p.sub_category || '').trim())
+        .filter(Boolean);
+      return [...new Set(list)];
+    }
+
+    function getCategoryThumb(catName) {
+      const match = allProducts.find(p => normalizeCategory(p.category) === catName && p.images && p.images[0]);
+      return (match && match.images[0]) || 'images/logo.png';
     }
 
     function saveCart() {
@@ -1349,6 +1630,7 @@
     function productCardHtml(p) {
       const img = (p.images && p.images[0]) || 'images/logo.png';
       const cat = normalizeCategory(p.category);
+      const subLabel = p.sub_category ? ` • ${p.sub_category}` : '';
       const detailHref = `product.html?id=${encodeURIComponent(p.id)}`;
       return `
         <article class="product-card">
@@ -1356,7 +1638,7 @@
             <img src="${img}" alt="${p.title}" onerror="this.src='images/logo.png'" />
           </a>
           <div class="product-content">
-            <div class="cat-badge">${cat}</div>
+            <div class="cat-badge">${cat}${subLabel}</div>
             <a class="product-name" href="${detailHref}">${p.title}</a>
             <p class="product-short">${p.short_spec || ''}</p>
             <div class="price-line">${formatEGP(p.price)}</div>
@@ -1369,10 +1651,33 @@
       `;
     }
 
-    function selectCategory(cat) {
+    function selectCategory(cat, subCat = 'ALL') {
       activeCategory = cat;
+      activeSubCategory = subCat;
       renderCategoryControls();
       updateView();
+    }
+
+    function renderSubcatBar(containerEl, catName) {
+      if (!containerEl) return;
+      const subs = getSubCategoriesForCategory(catName);
+      if (!subs.length) {
+        containerEl.classList.remove('visible');
+        containerEl.innerHTML = '';
+        return;
+      }
+      containerEl.classList.add('visible');
+      containerEl.innerHTML = [
+        `<button type="button" class="subcat-pill ${activeSubCategory === 'ALL' ? 'active' : ''}" data-subcat="ALL">الكل</button>`,
+        ...subs.map(sc => `<button type="button" class="subcat-pill ${activeSubCategory === sc ? 'active' : ''}" data-subcat="${sc}">${sc}</button>`)
+      ].join('');
+
+      containerEl.querySelectorAll('.subcat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeSubCategory = btn.getAttribute('data-subcat') || 'ALL';
+          updateView();
+        });
+      });
     }
 
     function renderCategoryControls() {
@@ -1383,14 +1688,16 @@
         ...cats.map(c => `<button type="button" class="nav-pill ${activeCategory === c ? 'active' : ''}" data-cat="${c}">${c}</button>`)
       ].join('');
 
-      categoryChipsRow.innerHTML = [
-        `<button type="button" class="cat-chip ${activeCategory === 'ALL' ? 'active' : ''}" data-cat="ALL">كل الأقسام والمنتجات</button>`,
-        ...cats.map(c => `<button type="button" class="cat-chip ${activeCategory === c ? 'active' : ''}" data-cat="${c}">${c}</button>`)
-      ].join('');
+      categoryVisualStrip.innerHTML = cats.map(c => `
+        <button type="button" class="cat-visual-card ${activeCategory === c ? 'active' : ''}" data-cat="${c}">
+          <img src="${getCategoryThumb(c)}" alt="${c}" onerror="this.src='images/logo.png'" />
+          <span>${c}</span>
+        </button>
+      `).join('');
 
       document.querySelectorAll('[data-cat]').forEach(el => {
         el.addEventListener('click', () => {
-          selectCategory(el.getAttribute('data-cat'));
+          selectCategory(el.getAttribute('data-cat'), 'ALL');
           if (el.classList.contains('view-single-cat')) {
             window.scrollTo({ top: filteredSection.offsetTop - 90, behavior: 'smooth' });
           }
@@ -1403,6 +1710,7 @@
       const q = searchTerm.trim().toLowerCase();
       return (
         String(p.title || '').toLowerCase().includes(q) ||
+        String(p.sub_category || '').toLowerCase().includes(q) ||
         String(p.warranty || '').toLowerCase().includes(q) ||
         String(p.category || '').toLowerCase().includes(q) ||
         String(p.short_spec || '').toLowerCase().includes(q) ||
@@ -1429,19 +1737,44 @@
         }
       });
 
-      const fillGrid = (elId, list) => {
+      const fillGrid = (elId, list, catName) => {
         const el = document.getElementById(elId);
         if (!el) return;
+        const barEl = document.querySelector(`[data-subcat-for="${catName}"]`);
+        if (barEl) {
+          const subs = [...new Set(list.map(i => String(i.sub_category || '').trim()).filter(Boolean))];
+          if (subs.length) {
+            barEl.classList.add('visible');
+            barEl.innerHTML = [
+              `<button type="button" class="subcat-pill active" data-local-sub="ALL">الكل</button>`,
+              ...subs.map(s => `<button type="button" class="subcat-pill" data-local-sub="${s}">${s}</button>`)
+            ].join('');
+            barEl.querySelectorAll('[data-local-sub]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                barEl.querySelectorAll('[data-local-sub]').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const chosen = btn.getAttribute('data-local-sub');
+                const subFiltered = chosen === 'ALL' ? list : list.filter(i => String(i.sub_category || '').trim() === chosen);
+                el.innerHTML = subFiltered.length
+                  ? subFiltered.map(productCardHtml).join('')
+                  : `<p style="color:var(--muted); font-size:0.88rem;">لا توجد منتجات في هذا الفرع حالياً.</p>`;
+              });
+            });
+          } else {
+            barEl.classList.remove('visible');
+            barEl.innerHTML = '';
+          }
+        }
         el.innerHTML = list.length
           ? list.map(productCardHtml).join('')
           : `<p style="color:var(--muted); font-size:0.88rem;">لا توجد منتجات في هذا القسم حالياً.</p>`;
       };
 
-      fillGrid('grid-smart', byCat['الحلول الذكية']);
-      fillGrid('grid-security', byCat['أنظمة الأمن']);
-      fillGrid('grid-computers', byCat['أجهزة الكمبيوتر والشاشات والإكسسوارات']);
-      fillGrid('grid-car-tech', byCat['حلول وتقنيات السيارات']);
-      fillGrid('grid-decor', byCat['ديكور المنزل']);
+      fillGrid('grid-smart', byCat['الحلول الذكية'], 'الحلول الذكية');
+      fillGrid('grid-security', byCat['أنظمة الأمن'], 'أنظمة الأمن');
+      fillGrid('grid-computers', byCat['أجهزة الكمبيوتر والشاشات والإكسسوارات'], 'أجهزة الكمبيوتر والشاشات والإكسسوارات');
+      fillGrid('grid-car-tech', byCat['حلول وتقنيات السيارات'], 'حلول وتقنيات السيارات');
+      fillGrid('grid-decor', byCat['ديكور المنزل'], 'ديكور المنزل');
 
       const extraKeys = Object.keys(extras);
       extraCategoriesWrap.innerHTML = extraKeys.map(catName => `
@@ -1456,7 +1789,7 @@
 
       extraCategoriesWrap.querySelectorAll('.view-single-cat').forEach(btn => {
         btn.addEventListener('click', () => {
-          selectCategory(btn.getAttribute('data-cat'));
+          selectCategory(btn.getAttribute('data-cat'), 'ALL');
           window.scrollTo({ top: filteredSection.offsetTop - 90, behavior: 'smooth' });
         });
       });
@@ -1468,6 +1801,7 @@
 
       if (!isFiltered) {
         filteredSection.style.display = 'none';
+        filteredSubcatBar.classList.remove('visible');
         orderedSectionsWrap.style.display = 'block';
         renderOrderedSections();
         return;
@@ -1476,13 +1810,21 @@
       orderedSectionsWrap.style.display = 'none';
       filteredSection.style.display = 'block';
 
+      if (activeCategory !== 'ALL') {
+        renderSubcatBar(filteredSubcatBar, activeCategory);
+      } else {
+        filteredSubcatBar.classList.remove('visible');
+      }
+
       const list = allProducts.filter(p => {
         const catOk = activeCategory === 'ALL' || normalizeCategory(p.category) === activeCategory;
-        return catOk && matchesSearch(p);
+        const subOk = activeSubCategory === 'ALL' || String(p.sub_category || '').trim() === activeSubCategory;
+        return catOk && subOk && matchesSearch(p);
       });
 
       const titleParts = [];
       if (activeCategory !== 'ALL') titleParts.push(activeCategory);
+      if (activeSubCategory !== 'ALL') titleParts.push(activeSubCategory);
       if (hasSearch) titleParts.push(`بحث: "${searchTerm.trim()}"`);
       filteredTitle.textContent = titleParts.join(' • ') || 'نتائج التصفية';
 
@@ -1506,14 +1848,14 @@
       showAllMainBtn.addEventListener('click', () => {
         searchInput.value = '';
         searchTerm = '';
-        selectCategory('ALL');
+        selectCategory('ALL', 'ALL');
       });
     }
 
     document.getElementById('backToSectionsBtn').addEventListener('click', () => {
       searchInput.value = '';
       searchTerm = '';
-      selectCategory('ALL');
+      selectCategory('ALL', 'ALL');
     });
 
     document.getElementById('openCartBtn').addEventListener('click', () => {
