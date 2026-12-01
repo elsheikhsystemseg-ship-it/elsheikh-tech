@@ -1576,7 +1576,12 @@ document.getElementById('grandTotalVal').textContent = formatEGP(SHIPPING_FEE);
         if (shippingEl) shippingEl.textContent = formatEGP(SHIPPING_FEE);
         return;
       }
-
+const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('subTotalVal').textContent = formatEGP(sub);
+      document.getElementById('grandTotalVal').textContent = formatEGP(sub + SHIPPING_FEE);
+      const shippingEl = document.getElementById('shippingFeeVal');
+      if (shippingEl) shippingEl.textContent = formatEGP(SHIPPING_FEE);
+    }
       cartList.innerHTML = cart.map((item, idx) => `
         <div class="cart-row">
           <div>
