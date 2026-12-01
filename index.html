@@ -1576,11 +1576,6 @@ function updateCartUI() {
         if (shippingEl) shippingEl.textContent = formatEGP(0);
         return;
       }
-      const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      document.getElementById('subTotalVal').textContent = formatEGP(sub);
-      document.getElementById('grandTotalVal').textContent = formatEGP(sub + SHIPPING_FEE);
-      const shippingEl = document.getElementById('shippingFeeVal');
-      if (shippingEl) shippingEl.textContent = formatEGP(SHIPPING_FEE);
 
 const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
       document.getElementById('subTotalVal').textContent = formatEGP(sub);
