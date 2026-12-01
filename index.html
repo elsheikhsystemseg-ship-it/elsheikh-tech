@@ -839,31 +839,7 @@
     </section>
 
     <div id="orderedSectionsWrap">
-<script>
-      (function () {
-        const stripEl = document.getElementById('categoryVisualStrip');
-        if (!stripEl) return;
 
-        const CATEGORY_CUSTOM_IMAGES = {
-          'الحلول الذكية': 'image/smart-home.webp',
-          'أنظمة الأمن': 'image/security.webp',
-          'أجهزة الكمبيوتر والشاشات والإكسسوارات': 'image/computers.webp',
-          'حلول وتقنيات السيارات': 'image/cars.webp',
-          'ديكور المنزل': 'image/decor.webp'
-        };
-
-        const categories = Object.keys(CATEGORY_CUSTOM_IMAGES);
-        stripEl.innerHTML = categories.map((catName) => {
-          const imgSrc = CATEGORY_CUSTOM_IMAGES[catName];
-          return `
-            <button type="button" class="category-strip-item" data-category="${catName}">
-              <img src="${imgSrc}" alt="${catName}" loading="lazy">
-              <span>${catName}</span>
-            </button>
-          `;
-        }).join('');
-      })();
-    </script>
       <section class="store-section" id="sec-smart">
         <div class="section-header">
           <h2 class="section-title">الحلول الذكية</h2>
