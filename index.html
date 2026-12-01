@@ -510,7 +510,31 @@
       flex-shrink: 0;
     }
 
-    @media (max-width: 768px) {
+@media (max-width: 768px) {
+      .category-visual-strip {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-top: 10px;
+        margin-bottom: 16px;
+      }
+
+      .cat-visual-card {
+        padding: 8px 6px;
+        border-radius: 12px;
+        gap: 5px;
+      }
+
+      .cat-visual-card img {
+        width: 42px;
+        height: 42px;
+        padding: 3px;
+      }
+
+      .cat-visual-card span {
+        font-size: 0.72rem;
+        line-height: 1.25;
+      }
+
       #openCartBtn {
         position: fixed;
         bottom: 20px;
@@ -1635,11 +1659,22 @@
       `;
     }
 
-    function selectCategory(cat, subCat = 'ALL') {
+function selectCategory(cat, subCat = 'ALL') {
       activeCategory = cat;
       activeSubCategory = subCat;
       renderCategoryControls();
       updateView();
+
+      setTimeout(() => {
+        const targetEl = (activeCategory !== 'ALL' || searchTerm.trim())
+          ? filteredSection
+          : orderedSectionsWrap;
+        if (targetEl) {
+          const headerOffset = document.querySelector('header')?.offsetHeight || 90;
+          const topPos = targetEl.getBoundingClientRect().top + window.scrollY - headerOffset - 10;
+          window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
+        }
+      }, 60);
     }
 
     function renderSubcatBar(containerEl, catName) {
