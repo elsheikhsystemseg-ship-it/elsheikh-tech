@@ -856,10 +856,10 @@
 
       <section class="store-section" id="sec-computers">
         <div class="section-header">
-          <h2 class="section-title">أجهزة الكمبيوتر والشاشات</h2>
-          <button type="button" class="btn btn-outline view-single-cat" data-cat="أجهزة الكمبيوتر والشاشات والإكسسوارات">عرض هذا القسم فقط</button>
+          <h2 class="section-title">الكمبيوتر وملحقاته</h2>
+          <button type="button" class="btn btn-outline view-single-cat" data-cat="الكمبيوتر وملحقاته">عرض هذا القسم فقط</button>
         </div>
-        <div class="subcat-filter-bar" data-subcat-for="أجهزة الكمبيوتر والشاشات والإكسسوارات"></div>
+        <div class="subcat-filter-bar" data-subcat-for="الكمبيوتر وملحقاته"></div>
         <div class="products-row" id="grid-computers"></div>
       </section>
 
@@ -959,7 +959,7 @@
         </a>
         <div class="footer-title">الشيخ للأنظمة الأمنية والحلول الذكية</div>
         <p style="font-size:0.85rem;">
-          متجر متخصص في الحلول الذكية، أنظمة الأمن وكاميرات المراقبة، أجهزة الكمبيوتر والشاشات، حلول وتقنيات السيارات ، وديكور المنزل .
+          متجر متخصص في الحلول الذكية، أنظمة الأمن وكاميرات المراقبة، الكمبيوتر وملحقاته، حلول وتقنيات السيارات ، وديكور المنزل .
         </p>
         <div class="legal-meta-box">
           <div>الاسم التجاري: الشيخ</div>
@@ -1004,7 +1004,7 @@
     const CATEGORY_CUSTOM_IMAGES = {
       'الحلول الذكية': 'images/smart-home.webp',
       'أنظمة الأمن': 'images/security.webp',
-      'أجهزة الكمبيوتر والشاشات والإكسسوارات': 'images/computers.webp',
+      'الكمبيوتر وملحقاته': 'images/computers.webp',
       'حلول وتقنيات السيارات': 'images/cars.webp',
       'ديكور المنزل': 'images/decor.webp'
     };
@@ -1362,7 +1362,7 @@
     const CORE_CATEGORIES = [
       'الحلول الذكية',
       'أنظمة الأمن',
-      'أجهزة الكمبيوتر والشاشات والإكسسوارات',
+      'الكمبيوتر وملحقاته',
       'حلول وتقنيات السيارات',
       'ديكور المنزل'
     ];
@@ -1533,7 +1533,7 @@ function formatEGP(val) {
       if (CORE_CATEGORIES.includes(c)) return c;
       if (c.includes('ذكي') || c.includes('سمارت')) return 'الحلول الذكية';
       if (c.includes('أمن') || c.includes('كاميرا') || c.includes('مراقبة')) return 'أنظمة الأمن';
-      if (c.includes('كمبيوتر') || c.includes('إكسسوار') || c.includes('شاش') || c.includes('لاب')) return 'أجهزة الكمبيوتر والشاشات والإكسسوارات';
+      if (c.includes('كمبيوتر') || c.includes('إكسسوار') || c.includes('شاش') || c.includes('لاب')) return 'الكمبيوتر وملحقاته';
       if (c.includes('سيارة')) return 'حلول وتقنيات السيارات';      
       if (c.includes('ديكور')) return 'ديكور المنزل';
       return c;
@@ -1755,7 +1755,7 @@ function selectCategory(cat, subCat = 'ALL') {
       const byCat = {
         'الحلول الذكية': [],
         'أنظمة الأمن': [],
-        'أجهزة الكمبيوتر والشاشات والإكسسوارات': [],
+        'الكمبيوتر وملحقاته': [],
         'حلول وتقنيات السيارات': [],
         'ديكور المنزل': []
       };
@@ -1805,7 +1805,7 @@ function selectCategory(cat, subCat = 'ALL') {
 
       fillGrid('grid-smart', byCat['الحلول الذكية'], 'الحلول الذكية');
       fillGrid('grid-security', byCat['أنظمة الأمن'], 'أنظمة الأمن');
-      fillGrid('grid-computers', byCat['أجهزة الكمبيوتر والشاشات والإكسسوارات'], 'أجهزة الكمبيوتر والشاشات والإكسسوارات');
+      fillGrid('grid-computers', byCat['الكمبيوتر وملحقاته'], 'الكمبيوتر وملحقاته');
       fillGrid('grid-car-tech', byCat['حلول وتقنيات السيارات'], 'حلول وتقنيات السيارات');
       fillGrid('grid-decor', byCat['ديكور المنزل'], 'ديكور المنزل');
 
