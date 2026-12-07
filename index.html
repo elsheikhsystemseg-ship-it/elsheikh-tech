@@ -856,10 +856,10 @@
 
       <section class="store-section" id="sec-computers">
         <div class="section-header">
-          <h2 class="section-title">الكمبيوتر وملحقاته</h2>
-          <button type="button" class="btn btn-outline view-single-cat" data-cat="الكمبيوتر وملحقاته">عرض هذا القسم فقط</button>
+          <h2 class="section-title">أجهزة الكمبيوتر والشاشات</h2>
+          <button type="button" class="btn btn-outline view-single-cat" data-cat="أجهزة الكمبيوتر والشاشات والإكسسوارات">عرض هذا القسم فقط</button>
         </div>
-        <div class="subcat-filter-bar" data-subcat-for="الكمبيوتر وملحقاته"></div>
+        <div class="subcat-filter-bar" data-subcat-for="أجهزة الكمبيوتر والشاشات والإكسسوارات"></div>
         <div class="products-row" id="grid-computers"></div>
       </section>
 
@@ -959,7 +959,7 @@
         </a>
         <div class="footer-title">الشيخ للأنظمة الأمنية والحلول الذكية</div>
         <p style="font-size:0.85rem;">
-          متجر متخصص في الحلول الذكية، أنظمة الأمن وكاميرات المراقبة، الكمبيوتر وملحقاته، حلول وتقنيات السيارات ، وديكور المنزل .
+          متجر متخصص في الحلول الذكية، أنظمة الأمن وكاميرات المراقبة، أجهزة الكمبيوتر والشاشات، حلول وتقنيات السيارات ، وديكور المنزل .
         </p>
         <div class="legal-meta-box">
           <div>الاسم التجاري: الشيخ</div>
@@ -1004,7 +1004,7 @@
     const CATEGORY_CUSTOM_IMAGES = {
       'الحلول الذكية': 'images/smart-home.webp',
       'أنظمة الأمن': 'images/security.webp',
-      'الكمبيوتر وملحقاته': 'images/computers.webp',
+      'أجهزة الكمبيوتر والشاشات والإكسسوارات': 'images/computers.webp',
       'حلول وتقنيات السيارات': 'images/cars.webp',
       'ديكور المنزل': 'images/decor.webp'
     };
@@ -1065,7 +1065,7 @@
           <ul>
             <li>الهاتف / واتساب: 01012033762</li>
             <li>البريد الإلكتروني: elsheikh.systems.eg@gmail.com</li>
-            <li>الموقع الإلكتروني: https://elsheikhsystemseg-ship-it.github.io/elsheikh-tech/index.html</li>
+            <li>الموقع الإلكتروني: https://elsheikhstore.com</li>
           </ul>
         `
       },
@@ -1121,7 +1121,7 @@
           <ul>
             <li>الهاتف / واتساب: 01012033762</li>
             <li>البريد الإلكتروني: elsheikh.systems.eg@gmail.com</li>
-            <li>الموقع الإلكتروني: https://elsheikhsystemseg-ship-it.github.io/elsheikh-tech/index.html</li>
+            <li>الموقع الإلكتروني: https://elsheikhstore.com</li>
           </ul>
         `
       },
@@ -1158,7 +1158,7 @@
             <li>رقم التسجيل الضريبي: 23777515</li>
             <li>الهاتف / واتساب: 01012033762</li>
             <li>البريد الإلكتروني: elsheikh.systems.eg@gmail.com</li>
-            <li>الموقع الإلكتروني: https://elsheikhsystemseg-ship-it.github.io/elsheikh-tech/index.html</li>
+            <li>الموقع الإلكتروني: https://elsheikhstore.com</li>
           </ul>
         `
       },
@@ -1242,7 +1242,7 @@
             <li>الشيخ للأنظمة الأمنية والحلول الذكية (سجل تجاري: 65320 · رقم ضريبي: 23777515)</li>
             <li>الهاتف / واتساب: 01012033762</li>
             <li>البريد الإلكتروني: elsheikh.systems.eg@gmail.com</li>
-            <li>الموقع الإلكتروني: https://elsheikhsystemseg-ship-it.github.io/elsheikh-tech/index.html</li>
+            <li>الموقع الإلكتروني: https://elsheikhstore.com</li>
           </ul>
         `
       },
@@ -1318,7 +1318,7 @@
             <li>الشيخ للأنظمة الأمنية والحلول الذكية</li>
             <li>الهاتف / واتساب: 01012033762</li>
             <li>البريد الإلكتروني: elsheikh.systems.eg@gmail.com</li>
-            <li>الموقع الإلكتروني: https://elsheikhsystemseg-ship-it.github.io/elsheikh-tech/index.html</li>
+            <li>الموقع الإلكتروني: https://elsheikhstore.com</li>
           </ul>
         `
       },
@@ -1362,7 +1362,7 @@
     const CORE_CATEGORIES = [
       'الحلول الذكية',
       'أنظمة الأمن',
-      'الكمبيوتر وملحقاته',
+      'أجهزة الكمبيوتر والشاشات والإكسسوارات',
       'حلول وتقنيات السيارات',
       'ديكور المنزل'
     ];
@@ -1433,6 +1433,10 @@ function formatEGP(val) {
       return `${Number(val || 0).toLocaleString('en-US')} ج.م`;
     }
 
+    function normalizeProductId(rawId) {
+      return String(rawId || '').trim().replace(/\s+/g, ' ').toLowerCase();
+    }
+
     function parseCsvRows(csvText) {
       const rows = [];
       let row = [];
@@ -1499,7 +1503,7 @@ function formatEGP(val) {
           .filter(Boolean);
         const numericPrice = Number(String(obj.price || '0').replace(/[^0-9.]/g, '')) || 0;
         return {
-          id: (obj.id || `prod-${index + 1}`).trim(),
+          id: String(obj.id || `prod-${index + 1}`).trim().replace(/\s+/g, ' '),
           title: (obj.title || '').trim(),
           category: (obj.category || '').trim(),
           sub_category: (obj.sub_category || '').trim(),
@@ -1533,7 +1537,7 @@ function formatEGP(val) {
       if (CORE_CATEGORIES.includes(c)) return c;
       if (c.includes('ذكي') || c.includes('سمارت')) return 'الحلول الذكية';
       if (c.includes('أمن') || c.includes('كاميرا') || c.includes('مراقبة')) return 'أنظمة الأمن';
-      if (c.includes('كمبيوتر') || c.includes('إكسسوار') || c.includes('شاش') || c.includes('لاب')) return 'الكمبيوتر وملحقاته';
+      if (c.includes('كمبيوتر') || c.includes('إكسسوار') || c.includes('شاش') || c.includes('لاب')) return 'أجهزة الكمبيوتر والشاشات والإكسسوارات';
       if (c.includes('سيارة')) return 'حلول وتقنيات السيارات';      
       if (c.includes('ديكور')) return 'ديكور المنزل';
       return c;
@@ -1605,9 +1609,9 @@ function updateCartUI() {
     }
 
     function addToCart(productId) {
-      const prod = allProducts.find(p => String(p.id) === String(productId));
+      const prod = allProducts.find(p => normalizeProductId(p.id) === normalizeProductId(productId));
       if (!prod) return;
-      const found = cart.find(i => String(i.id) === String(prod.id));
+      const found = cart.find(i => normalizeProductId(i.id) === normalizeProductId(prod.id));
       if (found) found.qty += 1;
       else {
         cart.push({
@@ -1750,13 +1754,12 @@ function selectCategory(cat, subCat = 'ALL') {
         String(p.description || '').toLowerCase().includes(q)
       );
     }
-const MAX_SECTION_PRODUCTS = 8;
 
     function renderOrderedSections() {
       const byCat = {
         'الحلول الذكية': [],
         'أنظمة الأمن': [],
-        'الكمبيوتر وملحقاته': [],
+        'أجهزة الكمبيوتر والشاشات والإكسسوارات': [],
         'حلول وتقنيات السيارات': [],
         'ديكور المنزل': []
       };
@@ -1774,7 +1777,6 @@ const MAX_SECTION_PRODUCTS = 8;
       const fillGrid = (elId, list, catName) => {
         const el = document.getElementById(elId);
         if (!el) return;
-        const cappedList = list.slice(0, MAX_SECTION_PRODUCTS);
         const barEl = document.querySelector(`[data-subcat-for="${catName}"]`);
         if (barEl) {
           const subs = [...new Set(list.map(i => String(i.sub_category || '').trim()).filter(Boolean))];
@@ -1789,10 +1791,7 @@ const MAX_SECTION_PRODUCTS = 8;
                 barEl.querySelectorAll('[data-local-sub]').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 const chosen = btn.getAttribute('data-local-sub');
-                const subFiltered = (chosen === 'ALL'
-                  ? list
-                  : list.filter(i => String(i.sub_category || '').trim() === chosen)
-                ).slice(0, MAX_SECTION_PRODUCTS);
+                const subFiltered = chosen === 'ALL' ? list : list.filter(i => String(i.sub_category || '').trim() === chosen);
                 el.innerHTML = subFiltered.length
                   ? subFiltered.map(productCardHtml).join('')
                   : `<p style="color:var(--muted); font-size:0.88rem;">لا توجد منتجات في هذا الفرع حالياً.</p>`;
@@ -1803,16 +1802,17 @@ const MAX_SECTION_PRODUCTS = 8;
             barEl.innerHTML = '';
           }
         }
-        el.innerHTML = cappedList.length
-          ? cappedList.map(productCardHtml).join('')
+        el.innerHTML = list.length
+          ? list.map(productCardHtml).join('')
           : `<p style="color:var(--muted); font-size:0.88rem;">لا توجد منتجات في هذا القسم حالياً.</p>`;
       };
 
       fillGrid('grid-smart', byCat['الحلول الذكية'], 'الحلول الذكية');
       fillGrid('grid-security', byCat['أنظمة الأمن'], 'أنظمة الأمن');
-      fillGrid('grid-computers', byCat['الكمبيوتر وملحقاته'], 'الكمبيوتر وملحقاته');
+      fillGrid('grid-computers', byCat['أجهزة الكمبيوتر والشاشات والإكسسوارات'], 'أجهزة الكمبيوتر والشاشات والإكسسوارات');
       fillGrid('grid-car-tech', byCat['حلول وتقنيات السيارات'], 'حلول وتقنيات السيارات');
       fillGrid('grid-decor', byCat['ديكور المنزل'], 'ديكور المنزل');
+
       const extraKeys = Object.keys(extras);
       extraCategoriesWrap.innerHTML = extraKeys.map(catName => `
         <section class="store-section">
