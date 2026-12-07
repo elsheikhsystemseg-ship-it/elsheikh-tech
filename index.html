@@ -857,9 +857,9 @@
       <section class="store-section" id="sec-computers">
         <div class="section-header">
           <h2 class="section-title">أجهزة الكمبيوتر والشاشات</h2>
-          <button type="button" class="btn btn-outline view-single-cat" data-cat="أجهزة الكمبيوتر والشاشات والإكسسوارات">عرض هذا القسم فقط</button>
+          <button type="button" class="btn btn-outline view-single-cat" data-cat="الكمبيوتر وملحقاته">عرض هذا القسم فقط</button>
         </div>
-        <div class="subcat-filter-bar" data-subcat-for="أجهزة الكمبيوتر والشاشات والإكسسوارات"></div>
+        <div class="subcat-filter-bar" data-subcat-for="الكمبيوتر وملحقاته"></div>
         <div class="products-row" id="grid-computers"></div>
       </section>
 
@@ -1004,7 +1004,7 @@
     const CATEGORY_CUSTOM_IMAGES = {
       'الحلول الذكية': 'images/smart-home.webp',
       'أنظمة الأمن': 'images/security.webp',
-      'أجهزة الكمبيوتر والشاشات والإكسسوارات': 'images/computers.webp',
+      'الكمبيوتر وملحقاته': 'images/computers.webp',
       'حلول وتقنيات السيارات': 'images/cars.webp',
       'ديكور المنزل': 'images/decor.webp'
     };
@@ -1362,7 +1362,7 @@
     const CORE_CATEGORIES = [
       'الحلول الذكية',
       'أنظمة الأمن',
-      'أجهزة الكمبيوتر والشاشات والإكسسوارات',
+      'الكمبيوتر وملحقاته',
       'حلول وتقنيات السيارات',
       'ديكور المنزل'
     ];
@@ -1537,7 +1537,7 @@ function formatEGP(val) {
       if (CORE_CATEGORIES.includes(c)) return c;
       if (c.includes('ذكي') || c.includes('سمارت')) return 'الحلول الذكية';
       if (c.includes('أمن') || c.includes('كاميرا') || c.includes('مراقبة')) return 'أنظمة الأمن';
-      if (c.includes('كمبيوتر') || c.includes('إكسسوار') || c.includes('شاش') || c.includes('لاب')) return 'أجهزة الكمبيوتر والشاشات والإكسسوارات';
+      if (c.includes('كمبيوتر') || c.includes('إكسسوار') || c.includes('شاش') || c.includes('لاب')) return 'الكمبيوتر وملحقاته';
       if (c.includes('سيارة')) return 'حلول وتقنيات السيارات';      
       if (c.includes('ديكور')) return 'ديكور المنزل';
       return c;
