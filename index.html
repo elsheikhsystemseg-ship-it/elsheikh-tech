@@ -1755,12 +1755,11 @@ function selectCategory(cat, subCat = 'ALL') {
       );
     }
 
-const MAX_SECTION_PRODUCTS = 8;
     function renderOrderedSections() {
       const byCat = {
         'الحلول الذكية': [],
         'أنظمة الأمن': [],
-        'الكمبيوتر وملحقاته': [],
+        'أجهزة الكمبيوتر والشاشات والإكسسوارات': [],
         'حلول وتقنيات السيارات': [],
         'ديكور المنزل': []
       };
@@ -1778,7 +1777,6 @@ const MAX_SECTION_PRODUCTS = 8;
       const fillGrid = (elId, list, catName) => {
         const el = document.getElementById(elId);
         if (!el) return;
-        const cappedList = list.slice(0, MAX_SECTION_PRODUCTS);
         const barEl = document.querySelector(`[data-subcat-for="${catName}"]`);
         if (barEl) {
           const subs = [...new Set(list.map(i => String(i.sub_category || '').trim()).filter(Boolean))];
@@ -1793,10 +1791,7 @@ const MAX_SECTION_PRODUCTS = 8;
                 barEl.querySelectorAll('[data-local-sub]').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 const chosen = btn.getAttribute('data-local-sub');
-                const subFiltered = (chosen === 'ALL'
-                  ? list
-                  : list.filter(i => String(i.sub_category || '').trim() === chosen)
-                ).slice(0, MAX_SECTION_PRODUCTS);
+                const subFiltered = chosen === 'ALL' ? list : list.filter(i => String(i.sub_category || '').trim() === chosen);
                 el.innerHTML = subFiltered.length
                   ? subFiltered.map(productCardHtml).join('')
                   : `<p style="color:var(--muted); font-size:0.88rem;">لا توجد منتجات في هذا الفرع حالياً.</p>`;
@@ -1807,16 +1802,17 @@ const MAX_SECTION_PRODUCTS = 8;
             barEl.innerHTML = '';
           }
         }
-        el.innerHTML = cappedList.length
-          ? cappedList.map(productCardHtml).join('')
+        el.innerHTML = list.length
+          ? list.map(productCardHtml).join('')
           : `<p style="color:var(--muted); font-size:0.88rem;">لا توجد منتجات في هذا القسم حالياً.</p>`;
       };
 
       fillGrid('grid-smart', byCat['الحلول الذكية'], 'الحلول الذكية');
       fillGrid('grid-security', byCat['أنظمة الأمن'], 'أنظمة الأمن');
-      fillGrid('grid-computers', byCat['الكمبيوتر وملحقاته'], 'الكمبيوتر وملحقاته');
+      fillGrid('grid-computers', byCat['أجهزة الكمبيوتر والشاشات والإكسسوارات'], 'أجهزة الكمبيوتر والشاشات والإكسسوارات');
       fillGrid('grid-car-tech', byCat['حلول وتقنيات السيارات'], 'حلول وتقنيات السيارات');
       fillGrid('grid-decor', byCat['ديكور المنزل'], 'ديكور المنزل');
+
       const extraKeys = Object.keys(extras);
       extraCategoriesWrap.innerHTML = extraKeys.map(catName => `
         <section class="store-section">
