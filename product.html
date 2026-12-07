@@ -758,7 +758,7 @@
           </a>
           <h4>الشيخ للأنظمة الأمنية والحلول الذكية</h4>
           <p>
-            متجر إلكتروني متخصص في الحلول الذكية، أنظمة الأمن وكاميرات المراقبة، الكمبيوتر وملحقاته، وديكور المنزل في مصر.
+            متجر إلكتروني متخصص في الحلول الذكية، أنظمة الأمن وكاميرات المراقبة، أجهزة الكمبيوتر والشاشات، وديكور المنزل في مصر.
           </p>
           <div class="legal-meta">
             <div>الاسم التجاري: الشيخ</div>
@@ -783,7 +783,7 @@
           <ul class="footer-links">
             <li>الهاتف / واتساب: <a href="https://wa.me/201012033762" target="_blank" rel="noopener noreferrer">01012033762</a></li>
             <li>البريد الإلكتروني: <a href="mailto:elsheikh.systems.eg@gmail.com">elsheikh.systems.eg@gmail.com</a></li>
-            <li>الموقع الرسمي: <a href="https://elsheikhsystemseg-ship-it.github.io/elsheikh-tech/index.html" target="_blank" rel="noopener noreferrer">elsheikh-tech</a></li>
+            <li>الموقع الرسمي: <a href="https://elsheikhstore.com" target="_blank" rel="noopener noreferrer">elsheikhstore.com</a></li>
           </ul>
         </div>
       </div>
@@ -859,7 +859,7 @@
           <ul>
             <li>الهاتف / واتساب: 01012033762</li>
             <li>البريد الإلكتروني: elsheikh.systems.eg@gmail.com</li>
-            <li>الموقع الإلكتروني: https://elsheikhsystemseg-ship-it.github.io/elsheikh-tech/index.html</li>
+            <li>الموقع الإلكتروني: https://elsheikhstore.com</li>
           </ul>
         `
       },
@@ -915,7 +915,7 @@
           <ul>
             <li>الهاتف / واتساب: 01012033762</li>
             <li>البريد الإلكتروني: elsheikh.systems.eg@gmail.com</li>
-            <li>الموقع الإلكتروني: https://elsheikhsystemseg-ship-it.github.io/elsheikh-tech/index.html</li>
+            <li>الموقع الإلكتروني: https://elsheikhstore.com</li>
           </ul>
         `
       },
@@ -952,7 +952,7 @@
             <li>رقم التسجيل الضريبي: 23777515</li>
             <li>الهاتف / واتساب: 01012033762</li>
             <li>البريد الإلكتروني: elsheikh.systems.eg@gmail.com</li>
-            <li>الموقع الإلكتروني: https://elsheikhsystemseg-ship-it.github.io/elsheikh-tech/index.html</li>
+            <li>الموقع الإلكتروني: https://elsheikhstore.com</li>
           </ul>
         `
       },
@@ -1036,7 +1036,7 @@
             <li>الشيخ للأنظمة الأمنية والحلول الذكية (سجل تجاري: 65320 · رقم ضريبي: 23777515)</li>
             <li>الهاتف / واتساب: 01012033762</li>
             <li>البريد الإلكتروني: elsheikh.systems.eg@gmail.com</li>
-            <li>الموقع الإلكتروني: https://elsheikhsystemseg-ship-it.github.io/elsheikh-tech/index.html</li>
+            <li>الموقع الإلكتروني: https://elsheikhstore.com</li>
           </ul>
         `
       },
@@ -1112,7 +1112,7 @@
             <li>الشيخ للأنظمة الأمنية والحلول الذكية</li>
             <li>الهاتف / واتساب: 01012033762</li>
             <li>البريد الإلكتروني: elsheikh.systems.eg@gmail.com</li>
-            <li>الموقع الإلكتروني: https://elsheikhsystemseg-ship-it.github.io/elsheikh-tech/index.html</li>
+            <li>الموقع الإلكتروني: https://elsheikhstore.com</li>
           </ul>
         `
       },
@@ -1215,7 +1215,7 @@
 
     function changeCartItemQty(id, delta) {
       const cart = getCart();
-      const idx = cart.findIndex(item => String(item.id) === String(id));
+      const idx = cart.findIndex(item => normalizeProductId(item.id) === normalizeProductId(id));
       if (idx === -1) return;
       const nextQty = (Number(cart[idx].qty) || 1) + delta;
       if (nextQty <= 0) {
@@ -1323,6 +1323,10 @@
       return (params.get('id') || '').trim();
     }
 
+    function normalizeProductId(rawId) {
+      return String(rawId || '').trim().replace(/\s+/g, ' ').toLowerCase();
+    }
+
     function parseCsvRows(csvText) {
       const rows = [];
       let row = [];
@@ -1389,7 +1393,7 @@
           .filter(Boolean);
         const numericPrice = Number(String(obj.price || '0').replace(/[^0-9.]/g, '')) || 0;
         return {
-          id: (obj.id || `prod-${index + 1}`).trim(),
+          id: String(obj.id || `prod-${index + 1}`).trim().replace(/\s+/g, ' '),
           title: (obj.title || '').trim(),
           category: (obj.category || '').trim(),
           sub_category: (obj.sub_category || '').trim(),
@@ -1449,7 +1453,7 @@
 
     function addProductToCartAndOpen(product, qty) {
       const cart = getCart();
-      const existing = cart.find(i => String(i.id) === String(product.id));
+      const existing = cart.find(i => normalizeProductId(i.id) === normalizeProductId(product.id));
       if (existing) {
         existing.qty = (Number(existing.qty) || 0) + qty;
       } else {
@@ -1723,8 +1727,8 @@ if (product.warranty) {
       const requestedId = getProductIdFromUrl();
       try {
         const list = await loadProductsList();
-        const normalizedTarget = requestedId.toLowerCase();
-        const found = list.find(p => String(p.id || '').trim().toLowerCase() === normalizedTarget);
+        const normalizedTarget = normalizeProductId(requestedId);
+        const found = list.find(p => normalizeProductId(p.id) === normalizedTarget);
 
         if (!found) {
           renderNotFound(requestedId);
