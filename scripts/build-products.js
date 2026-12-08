@@ -5,8 +5,8 @@ const SHEET_CSV_URL =
   'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ8KcmaqiDk_u8vcjoZJjw5XveGIUA6xHp1T53M4B-pFXjmxSrxjfZNRWgAqLa-OGF-4dSablRMKDtl/pub?output=csv';
 const SITE_URL = (process.env.SITE_URL || 'https://elsheikhstore.com').replace(/\/$/, '');
 const OUTPUT_DIR = path.join(__dirname, '..', 'products');
+const FALLBACK_IMAGE = `${SITE_URL}/images/logo.png`;
 
-// تحليل ملف CSV مع دعم النصوص متعددة الأسطر والفواصل داخل علامات الاقتباس
 function parseCSV(text) {
   const rows = [];
   let row = [];
@@ -64,12 +64,12 @@ function escapeHtml(str) {
 }
 
 function resolveImageUrl(rawImages) {
-  if (!rawImages) return `${SITE_URL}/logo.png`;
+  if (!rawImages) return FALLBACK_IMAGE;
   const firstImg = rawImages
     .split(/[,|\n]/)
     .map((s) => s.trim())
     .find(Boolean);
-  if (!firstImg) return `${SITE_URL}/logo.png`;
+  if (!firstImg) return FALLBACK_IMAGE;
   if (/^https?:\/\//i.test(firstImg)) return firstImg;
   const cleanPath = firstImg.replace(/^\.?\//, '');
   return cleanPath.startsWith('images/')
@@ -142,7 +142,6 @@ function buildProductHtml(product) {
     <a class="btn" href="${escapeHtml(appRedirectUrl)}">عرض تفاصيل المنتج والطلب الآن</a>
   </main>
   <script>
-    // توجيه الزوار الفعليين لواجهة المتجر التفاعلية مع بقاء الصفحة ثابتة لمحركات البحث وواتساب
     window.location.replace(${JSON.stringify(appRedirectUrl)});
   </script>
 </body>
@@ -174,14 +173,12 @@ async function main() {
     });
 
     if (!item.id || !item.title) continue;
-    // تنظيف المعرّف لضمان تطابقه التام مع قواعد الروابط
     item.id = item.id.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
     if (!item.id) continue;
 
     products.push(item);
   }
 
-  // إعادة إنشاء مجلد products/ نظيفاً بدون صفحات قديمة محذوفة
   fs.rmSync(OUTPUT_DIR, { recursive: true, force: true });
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
@@ -190,7 +187,6 @@ async function main() {
     fs.writeFileSync(filePath, buildProductHtml(product), 'utf8');
   }
 
-  // توليد ملف sitemap.xml المحدّث بالكامل
   const today = new Date().toISOString().split('T')[0];
   const urlEntries = [
     `  <url>\n    <loc>${SITE_URL}/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>`,
