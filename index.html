@@ -1570,7 +1570,7 @@ function formatEGP(val) {
     }
 
 function updateCartUI() {
-      cartBadge.textContent = cart.reduce((s, i) => s + i.qty, 0);
+      cartBadge.textContent = cart.reduce((s, i) => s + Number(i.qty || 0), 0).toLocaleString('en-US');
       const cartList = document.getElementById('cartList');
       if (!cart.length) {
         cartList.innerHTML = `<p style="text-align:center; color:var(--muted); padding:14px 0;">السلة فارغة حالياً.</p>`;
@@ -1589,7 +1589,7 @@ function updateCartUI() {
           </div>
           <div class="qty-ctrl">
             <button type="button" onclick="changeItemQty(${idx}, -1)">-</button>
-            <strong>${item.qty}</strong>
+            <strong>${Number(item.qty || 0).toLocaleString('en-US')}</strong>
             <button type="button" onclick="changeItemQty(${idx}, 1)">+</button>
           </div>
         </div>
@@ -1646,7 +1646,7 @@ function updateCartUI() {
       const img = (p.images && p.images[0]) || 'images/logo.png';
       const cat = normalizeCategory(p.category);
       const subLabel = p.sub_category ? ` • ${p.sub_category}` : '';
-      const detailHref = `product.html?id=${encodeURIComponent(p.id)}`;
+      const detailHref = `products/${encodeURIComponent(p.id)}.html`;
       return `
         <article class="product-card">
           <a class="product-thumb" href="${detailHref}">
@@ -1926,7 +1926,7 @@ const MAX_SECTION_PRODUCTS = 8;
 
       const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
       const grand = sub + SHIPPING_FEE;
-      const itemsText = cart.map((i, idx) => `${idx + 1}. ${i.title} × ${i.qty} = ${formatEGP(i.price * i.qty)}`).join('\n');
+      const itemsText = cart.map((i, idx) => `${(idx + 1).toLocaleString('en-US')}. ${i.title} × ${Number(i.qty || 0).toLocaleString('en-US')} = ${formatEGP(i.price * i.qty)}`).join('\n');
 
       if (typeof gtag === 'function') {
         gtag('event', 'begin_checkout', {
