@@ -93,7 +93,7 @@ function buildProductHtml(product) {
     sku: product.id,
     brand: {
       '@type': 'Brand',
-      name: 'الشيخ أونلاين',
+      name: 'الشيخ للأنظمة الأمنية والحلول الذكية',
     },
     offers: {
       '@type': 'Offer',
@@ -110,13 +110,13 @@ function buildProductHtml(product) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${escapeHtml(product.title)} | الشيخ أونلاين</title>
+  <title>${escapeHtml(product.title)} | الشيخ للأنظمة الأمنية والحلول الذكية</title>
   <meta name="description" content="${escapeHtml(metaDesc)}" />
   <link rel="canonical" href="${escapeHtml(pageUrl)}" />
 
   <!-- وسوم المعاينة لواتساب وفيسبوك -->
   <meta property="og:type" content="product" />
-  <meta property="og:site_name" content="الشيخ أونلاين" />
+  <meta property="og:site_name" content="الشيخ للأنظمة الأمنية والحلول الذكية" />
   <meta property="og:title" content="${escapeHtml(product.title)} - ${escapeHtml(priceNum)} ج.م" />
   <meta property="og:description" content="${escapeHtml(metaDesc)}" />
   <meta property="og:image" content="${escapeHtml(imageUrl)}" />
