@@ -205,7 +205,7 @@
     .stock-badge {
       position: absolute;
       top: 14px;
-      inset-inline-start: 14px; /* تلقائياً يمين في العربي ويسار في الإنجليزي */
+      inset-inline-start: 14px;
       z-index: 3;
       padding: 6px 14px;
       border-radius: 999px;
@@ -215,16 +215,37 @@
       color: #fff;
       background: rgba(15, 23, 42, 0.86);
       backdrop-filter: blur(4px);
-      pointer-events: none; /* حتى لا تمنع ميزة التكبير Zoom */
+      pointer-events: none;
     }
 
     .stock-badge.is-ask {
-      background: #b45309; /* كهرماني: اسأل عن التوفر */
+      background: #b45309;
     }
 
     .stock-badge.is-out {
-      background: #991b1b; /* أحمر داكن: غير متوفر حالياً */
+      background: #991b1b;
     }
+
+    .status-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .status-note.is-out {
+      background: #fef2f2;
+      color: #991b1b;
+      border-color: #fecaca;
+    }
+
     .zoom-hint {
       position: absolute;
       bottom: 10px;
@@ -325,17 +346,9 @@
       z-index: 3;
     }
 
-    .lightbox-nav:hover {
-      background: var(--accent);
-    }
-
-    .lightbox-nav.prev {
-      right: 14px;
-    }
-
-    .lightbox-nav.next {
-      left: 14px;
-    }
+    .lightbox-nav:hover { background: var(--accent); }
+    .lightbox-nav.prev { right: 14px; }
+    .lightbox-nav.next { left: 14px; }
 
     .lightbox-counter {
       margin-top: 10px;
@@ -396,10 +409,7 @@
       line-height: 1.85;
     }
 
-    .policy-body p {
-      margin-bottom: 10px;
-    }
-
+    .policy-body p { margin-bottom: 10px; }
     .policy-body h4 {
       color: var(--primary-dark);
       font-size: 1rem;
@@ -407,14 +417,8 @@
       margin: 14px 0 6px;
     }
 
-    .policy-body ul {
-      padding-right: 20px;
-      margin-bottom: 10px;
-    }
-
-    .policy-body li {
-      margin-bottom: 5px;
-    }
+    .policy-body ul { padding-right: 20px; margin-bottom: 10px; }
+    .policy-body li { margin-bottom: 5px; }
 
     .video-section {
       margin-top: 16px;
@@ -514,7 +518,6 @@
       font-weight: 800;
     }
 
-    /* لوحة السلة الكاملة في نفس الصفحة */
     .cart-drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -524,9 +527,7 @@
       z-index: 80;
     }
 
-    .cart-drawer-backdrop.open {
-      display: flex;
-    }
+    .cart-drawer-backdrop.open { display: flex; }
 
     .cart-drawer {
       width: 100%;
@@ -577,22 +578,9 @@
       flex-shrink: 0;
     }
 
-    .cart-item-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .cart-item-title {
-      font-weight: 800;
-      font-size: 0.9rem;
-      color: var(--primary-dark);
-    }
-
-    .cart-item-price {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--success);
-    }
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-item-title { font-weight: 800; font-size: 0.9rem; color: var(--primary-dark); }
+    .cart-item-price { font-size: 0.85rem; font-weight: 700; color: var(--success); }
 
     .cart-item-controls {
       display: flex;
@@ -671,24 +659,9 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .footer-col h4 {
-      color: #fff;
-      font-size: 0.98rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-
-    .footer-col p {
-      color: #cbd5e1;
-      line-height: 1.75;
-    }
-
-    .footer-links {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .footer-col h4 { color: #fff; font-size: 0.98rem; font-weight: 800; margin-bottom: 10px; }
+    .footer-col p { color: #cbd5e1; line-height: 1.75; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 6px; }
 
     .footer-link-btn {
       background: none;
@@ -703,14 +676,8 @@
     }
 
     .footer-link-btn:hover,
-    .footer-col a:hover {
-      color: #fbbf24;
-    }
-
-    .footer-col a {
-      color: #cbd5e1;
-      text-decoration: none;
-    }
+    .footer-col a:hover { color: #fbbf24; }
+    .footer-col a { color: #cbd5e1; text-decoration: none; }
 
     .legal-meta {
       margin-top: 10px;
@@ -719,7 +686,6 @@
       line-height: 1.7;
     }
 
-    /* الملاحظة الرابعة: شعار كلمة «الشيخ» في الفوتر */
     .footer-sheikh-mark {
       display: inline-flex;
       flex-direction: column;
@@ -733,24 +699,9 @@
       transition: 0.2s ease;
     }
 
-    .footer-sheikh-mark:hover {
-      border-color: var(--accent);
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    .footer-sheikh-word {
-      font-size: 1.65rem;
-      font-weight: 900;
-      color: #fbbf24;
-      line-height: 1.2;
-      letter-spacing: 0.5px;
-    }
-
-    .footer-sheikh-sub {
-      font-size: 0.74rem;
-      color: #e2e8f0;
-      font-weight: 700;
-    }
+    .footer-sheikh-mark:hover { border-color: var(--accent); background: rgba(255, 255, 255, 0.1); }
+    .footer-sheikh-word { font-size: 1.65rem; font-weight: 900; color: #fbbf24; line-height: 1.2; letter-spacing: 0.5px; }
+    .footer-sheikh-sub { font-size: 0.74rem; color: #e2e8f0; font-weight: 700; }
 
     .footer-bottom {
       text-align: center;
@@ -781,7 +732,6 @@
     <div id="productContainer">جاري تحميل بيانات المنتج...</div>
   </main>
 
-  <!-- لوحة السلة الكاملة في نفس الصفحة -->
   <div id="cartDrawerBackdrop" class="cart-drawer-backdrop" aria-hidden="true">
     <aside class="cart-drawer" role="dialog" aria-label="سلة التسوق">
       <div class="cart-drawer-header">
@@ -793,7 +743,6 @@
     </aside>
   </div>
 
-  <!-- نافذة تكبير الصورة -->
   <div id="lightboxModal" class="lightbox-modal" aria-hidden="true">
     <div class="lightbox-box">
       <button type="button" class="lightbox-close" id="closeLightboxBtn" aria-label="إغلاق">✕</button>
@@ -804,7 +753,6 @@
     </div>
   </div>
 
-  <!-- نافذة عرض السياسات القانونية -->
   <div id="policyModal" class="policy-modal" aria-hidden="true">
     <div class="policy-card" role="dialog" aria-modal="true" aria-labelledby="policyModalTitle">
       <div class="policy-head">
@@ -871,353 +819,12 @@
     const CART_KEY = 'elsheikh_cart_v1';
 
     const POLICIES_DATA = {
-      shipping: {
-        title: 'سياسة الشحن والتوصيل آخر تحديث: نوفمبر 2026',
-        html: `
-          <p>في <strong>الشيخ للأنظمة الأمنية والحلول الذكية</strong>، نحرص على توصيل طلباتكم بسرعة وأمان إلى جميع محافظات جمهورية مصر العربية من خلال شركات شحن موثوقة ومعتمدة، ونعمل على توفير تجربة شحن واضحة وموثوقة من لحظة تأكيد الطلب وحتى استلامه.</p>
-          <h4>1. تجهيز ومعالجة الطلبات</h4>
-          <ul>
-            <li>يتم تجهيز ومعالجة الطلبات خلال أيام العمل الرسمية بعد تأكيد الطلب ومراجعة البيانات، مع مراعاة الإجازات والعطلات الرسمية.</li>
-            <li>الطلبات التي تُسجّل بعد ساعات العمل أو خلال العطلات الرسمية يتم التعامل معها في يوم العمل التالي.</li>
-            <li>تبدأ مدة التوصيل من تاريخ تأكيد الطلب وتجهيزه للشحن، وليس من تاريخ إنشاء الطلب على الموقع.</li>
-            <li>في حال وجود أي تأخير غير متوقع في التجهيز، يتواصل فريقنا مع العميل لإبلاغه بالتفاصيل.</li>
-          </ul>
-          <h4>2. مناطق التوصيل</h4>
-          <ul>
-            <li>نوفر خدمة الشحن والتوصيل إلى جميع محافظات جمهورية مصر العربية.</li>
-            <li>قد تختلف مدة التوصيل في بعض المناطق البعيدة أو النائية وفقاً لموقع التوصيل وتوافر خدمات شركات الشحن.</li>
-          </ul>
-          <h4>3. مدة ورسوم الشحن</h4>
-          <ul>
-            <li><strong>رسوم الشحن :</strong> 250 جنيه مصري (تُطبق على الطلبات وفق السياسة المعتمدة؛ وفي حال وجود أي تكلفة إضافية استثنائية نتيجة حجم المنتج أو طبيعة المنطقة النائية، يتم إبلاغ العميل بها مسبقاً قبل تنفيذ عملية الشحن).</li>
-            <li><strong>مدة التوصيل داخل محافظة القاهرة:</strong> من 3 إلى 5 أيام عمل.</li>
-            <li><strong>مدة التوصيل لباقي المحافظات:</strong> من 5 إلى 7 أيام عمل.</li>
-            <li>قد تتأثر مواعيد التسليم خلال العطلات الرسمية أو الظروف الجوية أو الظروف التشغيلية الخارجة عن الإرادة.</li>
-          </ul>
-          <h4>4. الدفع عند الاستلام وتأكيد الشحن</h4>
-          <ul>
-            <li>نوفر الدفع عند الاستلام أو الدفع الإلكتروني المسبق عبر المحافظ الإلكترونية وإنستا باي.</li>
-            <li>قد تتطلب بعض الطلبات دفع عربون لتأكيد الجدية والشحن وفقاً لسياسات المتجر وقت الطلب، ويتم توضيح قيمة العربون المطلوبة للعميل قبل تأكيد الطلب.</li>
-          </ul>
-          <h4>5. تتبع الطلبات</h4>
-          <ul>
-            <li>بعد تأكيد الطلب وتجهيزه للشحن، يتواصل فريق الشيخ للأنظمة الأمنية والحلول الذكية مع العميل لتنسيق موعد التسليم وتزويده بتحديثات الشحنة أو بيانات شركة الشحن عبر وسائل التواصل المتاحة.</li>
-          </ul>
-          <h4>6. مسؤولية العميل عند الاستلام</h4>
-          <ul>
-            <li>لضمان وصول طلبك دون تأخير، يرجى التأكد من صحة ودقة البيانات التالية قبل تأكيد الطلب: الاسم بالكامل، رقم الهاتف الصحيح والمتاح، عنوان التوصيل بالتفصيل، والمحافظة والمنطقة بوضوح.</li>
-            <li>في حال عدم تواجد العميل عند محاولة التسليم، يتواصل مندوب التوصيل معه لتنسيق موعد آخر.</li>
-            <li>في حال وجود بيانات غير صحيحة أو تعذر تسليم الطلب أكثر من مرة بسبب عدم تواجد العميل أو عدم إمكانية التواصل معه، يحق لـ الشيخ للأنظمة الأمنية والحلول الذكية إعادة الطلب أو إلغاؤه، وقد يترتب على ذلك فرض رسوم شحن إضافية.</li>
-          </ul>
-          <h4>7. فحص الطلب عند الاستلام (التلف أو النقص)</h4>
-          <ul>
-            <li>نحرص على وصول طلبك بحالة جيدة وكاملة، وننصح بفحص الشحنة فور استلامها.</li>
-            <li>في حال وجود تلف ظاهر نتيجة الشحن، أو نقص في محتويات الطلب، أو استلام منتج مختلف عن المطلوب، يرجى التواصل مع فريق خدمة العملاء خلال 24 إلى 48 ساعة من وقت الاستلام لاتخاذ الإجراء المناسب وفقاً لسياسة الاستبدال والاسترجاع المعتمدة لدينا.</li>
-          </ul>
-          <h4>8. الطلبات المتأخرة أو المفقودة</h4>
-          <ul>
-            <li>رغم تعاوننا مع شركات شحن موثوقة، قد تحدث بعض التأخيرات غير المتوقعة؛ وفي حال تأخر الشحنة بشكل غير طبيعي أو عدم وصولها، يرجى التواصل مع خدمة العملاء لمتابعة حالة الطلب مع شركة الشحن.</li>
-          </ul>
-          <h4>9. إلغاء الطلب بعد الشحن</h4>
-          <ul>
-            <li>في حال إلغاء الطلب بعد تسليمه لشركة الشحن أو رفض استلامه دون مبرر مقبول، يتحمل العميل تكاليف الشحن الفعلية المترتبة على الطلب.</li>
-          </ul>
-          <h4>10. التواصل معنا</h4>
-          <ul>
-            <li>الهاتف / واتساب: 01012033762</li>
-            <li>البريد الإلكتروني: elsheikh.systems.eg@gmail.com</li>
-            <li>الموقع الإلكتروني: https://elsheikhstore.com</li>
-          </ul>
-        `
-      },
-      return: {
-        title: 'سياسة الاستبدال والاسترجاع آخر تحديث: نوفمبر 2026',
-        html: `
-          <p>نلتزم في <strong>الشيخ للأنظمة الأمنية والحلول الذكية</strong> بتقديم منتجات أصلية وعالية الجودة وضمان رضا عملائنا. إذا كنت بحاجة إلى إرجاع أو استبدال منتج، تطبق الشروط والأحكام التالية:</p>
-          <h4>1. حالات قبول الإرجاع والاستبدال</h4>
-          <ul>
-            <li><strong>منتج غير صحيح:</strong> إذا استلمت منتجاً مختلفاً عن الذي طلبته من حيث النوع أو اللون أو الموديل.</li>
-            <li><strong>تلف خارجي:</strong> إذا كان المنتج به تلف أو عيوب خارجية واضحة نتيجة الشحن عند التسليم.</li>
-            <li><strong>عيب تصنيع:</strong> إذا كان المنتج به عيب تصنيع، شريطة الفحص الفني والتحقق.</li>
-            <li><strong>منتجات جديدة وغير مفتوحة:</strong> يمكن إرجاع أو استبدال المنتجات الجديدة خلال 14 يوماً من تاريخ استلام الطلب، بشرط أن تكون غير مستخدمة، غير مفتوحة، مغلقة بتغليف المصنع الأصلي، وفي حالتها الأصلية تماماً.</li>
-            <li><strong>ملاحظة:</strong> فترة الـ 48 ساعة للإبلاغ عن المنتجات غير الصحيحة أو التلف الخارجي الواضح منفصلة عن فترة الإرجاع أو الاستبدال البالغة 14 يوماً للمنتجات الجديدة وغير المفتوحة.</li>
-          </ul>
-          <h4>2. المدة الزمنية لتقديم الطلب</h4>
-          <ul>
-            <li><strong>منتج غير صحيح أو تلف خارجي:</strong> يجب تقديم الطلب خلال 48 ساعة من وقت استلام الشحنة.</li>
-            <li><strong>منتجات جديدة وغير مفتوحة:</strong> يمكن تقديم الطلب خلال 14 يوماً من تاريخ استلام الطلب، بشرط بقاء المنتج غير مستخدم ومغلقاً من المصنع.</li>
-            <li><strong>عيوب التصنيع:</strong> تُعالج الطلبات المتعلقة بعيوب التصنيع وفقاً لشروط الضمان المطبقة على كل منتج.</li>
-          </ul>
-          <h4>3. شروط قبول المنتج المرتجع</h4>
-          <ul>
-            <li>أن يكون في حالته الأصلية وغير مستخدم.</li>
-            <li>أن يحتوي على التغليف الأصلي وكافة الملحقات والكتيبات.</li>
-            <li>أن يكون مرفقاً بفاتورة أو إثبات الشراء.</li>
-            <li>أن تكون جميع أختام المصنع والملصقات الواقية سليمة وغير منزوعة، إن وجدت.</li>
-          </ul>
-          <h4>4. خطوات طلب الإرجاع أو الاستبدال</h4>
-          <ul>
-            <li>تواصل مع فريق خدمة العملاء عبر واتساب أو البريد الإلكتروني.</li>
-            <li>قدّم بيانات طلبك (الاسم، رقم الهاتف، وتفاصيل المنتج).</li>
-            <li>أرسل صوراً واضحة أو مقطع فيديو قصيراً يوضح حالة المنتج أو المشكلة، إن وجدت.</li>
-            <li>يقوم فريقنا بمراجعة الطلب والرد عليك خلال 1 إلى 2 يوم عمل.</li>
-          </ul>
-          <h4>5. تكاليف الشحن في حالة الإرجاع أو الاستبدال</h4>
-          <ul>
-            <li><strong>في حال وجود خطأ من جانبنا (منتج غير صحيح أو تلف ظاهر عند الاستلام):</strong> يتحمل متجر الشيخ للأنظمة الأمنية والحلول الذكية كافة تكاليف الشحن المطبقة.</li>
-            <li><strong>في حال وجود عيب تصنيع:</strong> يخضع الفحص والاستبدال لشروط الضمان المطبقة ويتحمل العميل تكاليف الشحن وفقاً لسياسة الضمان.</li>
-            <li><strong>في حالات الإرجاع أو الاستبدال الموافق عليها لأي سبب آخر (مثل رغبة العميل في إرجاع منتج سليم غير مفتوح):</strong> يتحمل العميل تكاليف الشحن الفعلية ذهاباً وإياباً.</li>
-          </ul>
-          <h4>6. استرداد المبالغ المالية</h4>
-          <ul>
-            <li>تُرد المبالغ المستحقة بعد استلام فريقنا للمنتج المرتجع وفحصه والتأكد من مطابقته للشروط.</li>
-            <li>يتم رد المبلغ عبر وسيلة الدفع المناسبة المتفق عليها (مثل التحويل عبر فودافون كاش أو إنستا باي أو نفس وسيلة الدفع المستخدمة عند الشراء).</li>
-            <li>تُعالج عمليات الاسترداد خلال 3 إلى 7 أيام عمل من تاريخ استلام المنتج المرتجع وفحصه، وقد يختلف وقت ظهور المبلغ حسب البنك أو مزود خدمة الدفع.</li>
-          </ul>
-          <h4>7. حقوق المستهلك</h4>
-          <ul>
-            <li>لا تؤثر هذه السياسة على أي حقوق أصلية ممنوحة للمستهلكين بموجب قوانين حماية المستهلك المعمول بها في جمهورية مصر العربية.</li>
-          </ul>
-          <h4>8. التواصل معنا</h4>
-          <ul>
-            <li>الهاتف / واتساب: 01012033762</li>
-            <li>البريد الإلكتروني: elsheikh.systems.eg@gmail.com</li>
-            <li>الموقع الإلكتروني: https://elsheikhstore.com</li>
-          </ul>
-        `
-      },
-      warranty: {
-        title: 'سياسة الضمان آخر تحديث: نوفمبر 2026',
-        html: `
-          <p>في <strong>الشيخ للأنظمة الأمنية والحلول الذكية</strong>، نحرص على توضيح شروط ومدد الضمان لكل فئة من المنتجات بكل شفافية لضمان حقوق عملائنا، وتُطبق الأحكام التالية:</p>
-          <h4>1. ضمان المنتجات الجديدة (ضمان محلي / وكيل)</h4>
-          <ul>
-            <li>تشمل المنتجات الجديدة ذات الضمان المحلي فترة تغطية أولية لمدة 30 يوماً ضد عيوب الصناعة، بشرط تقديم تقرير فني معتمد من الوكيل يُثبت وجود عيب تصنيع.</li>
-            <li>بعد فترة الـ 30 يوماً، يستمر الضمان لمدة سنة كاملة (أو حسب المدة المحددة ببطاقة الضمان) مباشرة من خلال مراكز خدمة الوكلاء المعتمدين.</li>
-          </ul>
-          <h4>2. ضمان المنتجات الجديدة (ضمان دولي)</h4>
-          <ul>
-            <li>تشمل المنتجات الجديدة ذات الضمان الدولي تغطية أولية لمدة 30 يوماً (وتختلف مدة الضمان الإجمالية حسب نوع المنتج والشركة المصنّعة).</li>
-            <li>في حال ظهور أي مشكلة فنية في منتج جديد بضمان دولي، يتم تسليم الجهاز للفحص الفني لمدة تصل إلى 72 ساعة عمل لتحديد العطل واتخاذ الإجراء المناسب وفقاً لشروط الضمان.</li>
-          </ul>
-          <h4>3. ضوابط الاسترجاع والاستبدال المرتبطة بالضمان</h4>
-          <ul>
-            <li><strong>المنتجات الجديدة:</strong> يمكن إرجاع أو استبدال المنتجات الجديدة خلال 14 يوماً من تاريخ الاستلام، بشرط أن يكون المنتج مغلفاً بتغليف المصنع الأصلي، غير مفتوح، وفي حالته الطبيعية الكاملة دون أي استخدام.</li>
-            <li><strong>المنتجات المستعملة (في حال تغيير الرأي):</strong> في حال رغبة العميل في إرجاع منتج مستعمل بسبب تغيير الرأي (دون وجود عيب فني)، يمكن قبول الإرجاع وفقاً لحالة الجهاز مع خصم نسبة 15% من قيمته المدونة بالفاتورة مقابل الفحص وإعادة التجهيز.</li>
-          </ul>
-          <h4>4. الحالات التي لا يشملها الضمان</h4>
-          <ul>
-            <li>سوء الاستخدام، الكسر، الصدمات، أو التعرض للسوائل والرطوبة.</li>
-            <li>الأعطال الناتجة عن تذبذب التيار الكهربائي أو استخدام شواحن وملحقات غير أصلية.</li>
-            <li>فتح الجهاز أو محاولة صيانته خارج مراكز الصيانة المعتمدة أو إزالة ملصقات الضمان.</li>
-            <li>تغيير رأي العميل بخصوص نوع المنتج أو سعره أو شكله بعد فتحه واستخدامه.</li>
-          </ul>
-          <h4>5. البيانات القانونية والتواصل</h4>
-          <ul>
-            <li>الاسم التجاري: الشيخ للأنظمة الأمنية والحلول الذكية (مملوكة لشركة الشيخ)</li>
-            <li>السجل التجاري: رقم 65320</li>
-            <li>رقم التسجيل الضريبي: 23777515</li>
-            <li>الهاتف / واتساب: 01012033762</li>
-            <li>البريد الإلكتروني: elsheikh.systems.eg@gmail.com</li>
-            <li>الموقع الإلكتروني: https://elsheikhstore.com</li>
-          </ul>
-        `
-      },
-      terms: {
-        title: 'شروط الخدمة (الشروط والأحكام) آخر تحديث: نوفمبر 2026',
-        html: `
-          <p>مرحباً بكم في موقع ومنصة <strong>الشيخ للأنظمة الأمنية والحلول الذكية</strong>. باستخدامك لموقعنا الإلكتروني أو إتمام أي عملية شراء، فإنك توافق على الالتزام بالشروط والأحكام التالية، لذا يرجى قراءتها بعناية قبل استخدام الموقع:</p>
-          <h4>1. التعريفات</h4>
-          <ul>
-            <li><strong>الموقع / المنصة:</strong> موقع ومنصة الشيخ للأنظمة الأمنية والحلول الذكية (الشيخ ستور / Al Sheikh Stores).</li>
-            <li><strong>العميل:</strong> أي شخص يتصفح الموقع أو يقوم بإجراء طلب شراء أو حجز.</li>
-            <li><strong>المنتج:</strong> أي سلعة أو نظام أمني أو جهاز ذكي أو خدمة معروضة على الموقع.</li>
-          </ul>
-          <h4>2. قبول وتأكيد الطلبات</h4>
-          <ul>
-            <li>تخضع جميع الطلبات للمراجعة والتأكيد من قِبل فريق خدمة العملاء.</li>
-            <li>يحتفظ الشيخ للأنظمة الأمنية والحلول الذكية بحق رفض أو إلغاء أي طلب في حالة وجود خطأ غير مقصود في السعر، أو نفاد المخزون، أو لأي سبب تشغيلي.</li>
-            <li>لا يُعتبر الطلب مؤكداً نهائياً إلا بعد تواصل فريقنا مع العميل واعتماد الطلب.</li>
-          </ul>
-          <h4>3. الأسعار</h4>
-          <ul>
-            <li>جميع الأسعار المعروضة على الموقع بالجنيه المصري وتشمل ضريبة القيمة المضافة إن وجدت.</li>
-            <li>قد تتغير الأسعار في أي وقت دون إشعار مسبق وفقاً لتحديثات السوق والموردين.</li>
-            <li>السعر المعتمد هو السعر الظاهر وقت تأكيد الطلب مع العميل.</li>
-          </ul>
-          <h4>4. توفر المنتجات</h4>
-          <ul>
-            <li>نسعى لتحديث حالة المخزون بشكل مستمر، ومع ذلك قد ينفد بعض المنتجات قبل تأكيد الطلب.</li>
-            <li>في حالة عدم توفر المنتج المطلوب، يتم التواصل مع العميل لاقتراح بديل مناسب أو إلغاء الطلب ورد أي مبالغ مدفوعة مسبقاً.</li>
-          </ul>
-          <h4>5. طرق الدفع</h4>
-          <ul>
-            <li>الدفع نقداً عند الاستلام.</li>
-            <li>المحافظ الإلكترونية (مثل فودافون كاش).</li>
-            <li>التحويل الفوري عبر إنستا باي (InstaPay).</li>
-            <li>بطاقات الائتمان والخصم أو التحويل البنكي (حيثما يتوفر).</li>
-            <li>قد تتطلب بعض الطلبات سداد عربون لتأكيد الجدية قبل الشحن أو الحجز، ويتم توضيح ذلك للعميل مسبقاً.</li>
-          </ul>
-          <h4>6. سياسة الحجز</h4>
-          <ul>
-            <li>يمكن حجز المنتج وفقاً لسياسة منصة الشيخ للأنظمة الأمنية والحلول الذكية.</li>
-            <li>قد يتطلب الحجز دفع عربون حسب نوع المنتج وقيمته ومدة الحجز.</li>
-            <li>في حالة إلغاء الحجز بعد تجهيز المنتج أو عدم الالتزام بموعد الاستلام المتفق عليه، قد يتم خصم جزء من قيمة العربون لتغطية تكاليف التجهيز أو الحجز وفقاً للسياسة المعلنة.</li>
-          </ul>
-          <h4>7. الشحن والتسليم</h4>
-          <ul>
-            <li>تختلف مدة الشحن حسب المحافظة وشركة الشحن وتُوضح تكلفة الشحن قبل إتمام الطلب (وفقاً لـ سياسة الشحن والتوصيل المعتمدة بالموقع).</li>
-            <li>لا يتحمل الشيخ للأنظمة الأمنية والحلول الذكية مسؤولية أي تأخير خارج عن الإرادة ناتج عن شركات الشحن أو العطلات الرسمية أو الظروف الطارئة.</li>
-          </ul>
-          <h4>8. الضمان</h4>
-          <ul>
-            <li>تختلف مدة ونوع الضمان حسب طبيعة المنتج (ضمان محلي / وكيل أو ضمان دولي أو منتجات مستعملة).</li>
-            <li>يُطبّق الضمان وفقاً لـ سياسة الضمان المعتمدة على الموقع وشروط الوكيل أو الشركة المصنّعة.</li>
-          </ul>
-          <h4>9. الاستبدال والاسترجاع</h4>
-          <ul>
-            <li>يتم الاستبدال أو الاسترجاع وفقاً لقانون حماية المستهلك المصري وسياسة الاستبدال والاسترجاع المعتمدة بالموقع، مع مراعاة: تقديم فاتورة أو إثبات الشراء الأصلي، أن يكون المنتج في حالته الأصلية وتغليفه الكامل، عدم وجود سوء استخدام أو تلف ناتج عن العميل، وأن بعض المنتجات لا يمكن استرجاعها بعد فتحها وفقاً لطبيعتها وضوابط قانون حماية المستهلك.</li>
-          </ul>
-          <h4>10. مسؤولية العميل</h4>
-          <ul>
-            <li>يقر العميل بأن جميع البيانات المدخلة (الاسم، رقم الهاتف، العنوان) صحيحة ودقيقة، ويتحمل مسؤولية أي بيانات غير صحيحة تؤدي إلى تأخير أو إلغاء الطلب.</li>
-          </ul>
-          <h4>11. الحسابات</h4>
-          <ul>
-            <li>في حال إنشاء حساب على الموقع، يكون العميل مسؤولاً عن الحفاظ على سرية بيانات الدخول الخاصة به، ويتحمل مسؤولية جميع الأنشطة التي تتم من خلال حسابه.</li>
-          </ul>
-          <h4>12. الملكية الفكرية</h4>
-          <ul>
-            <li>جميع المحتويات الموجودة على الموقع، بما في ذلك الصور، الشعارات، النصوص، التصميمات، والعلامات التجارية، هي ملك لـ الشيخ للأنظمة الأمنية والحلول الذكية أو الجهات المالكة والمرخّصة لها، ولا يجوز استخدامها أو إعادة نشرها بدون إذن خطي مسبق.</li>
-          </ul>
-          <h4>13. حدود المسؤولية</h4>
-          <ul>
-            <li>يبذل الشيخ للأنظمة الأمنية والحلول الذكية أقصى جهده لضمان دقة المعلومات والمواصفات والأسعار المعروضة، إلا أنه لا يضمن خلو الموقع من الأخطاء المطبعية غير المقصودة أو الانقطاعات التقنية المؤقتة.</li>
-          </ul>
-          <h4>14. تعديل الشروط</h4>
-          <ul>
-            <li>يحتفظ الشيخ للأنظمة الأمنية والحلول الذكية بحق تعديل هذه الشروط والأحكام في أي وقت، وتصبح التعديلات سارية بمجرد نشرها على الموقع مع تحديث تاريخ المراجعة.</li>
-          </ul>
-          <h4>15. التواصل معنا</h4>
-          <ul>
-            <li>الشيخ للأنظمة الأمنية والحلول الذكية (سجل تجاري: 65320 · رقم ضريبي: 23777515)</li>
-            <li>الهاتف / واتساب: 01012033762</li>
-            <li>البريد الإلكتروني: elsheikh.systems.eg@gmail.com</li>
-            <li>الموقع الإلكتروني: https://elsheikhstore.com</li>
-          </ul>
-        `
-      },
-      privacy: {
-        title: 'سياسة الخصوصية آخر تحديث: نوفمبر 2026',
-        html: `
-          <p>في <strong>الشيخ للأنظمة الأمنية والحلول الذكية</strong>، نُقدّر خصوصية عملائنا ونلتزم بحماية المعلومات الشخصية التي يتم مشاركتها معنا. توضح هذه السياسة كيفية جمع واستخدام وحماية المعلومات التي تقدمها عند استخدام موقعنا الإلكتروني أو خدماتنا أو عند التواصل مع فريق خدمة العملاء.</p>
-          <h4>1. المعلومات التي نقوم بجمعها</h4>
-          <ul>
-            <li>الاسم بالكامل</li>
-            <li>البريد الإلكتروني</li>
-            <li>رقم الهاتف / الواتساب</li>
-            <li>بيانات الشحن والفواتير (العنوان، المنطقة، والمحافظة)</li>
-            <li>سجل الطلبات والمشتريات</li>
-            <li>مراسلات خدمة العملاء</li>
-            <li>معلومات الجهاز والمتصفح</li>
-            <li>بيانات استخدام الموقع والتحليلات</li>
-          </ul>
-          <h4>2. كيفية استخدام المعلومات</h4>
-          <ul>
-            <li>معالجة وتنفيذ الطلبات وتأكيدها</li>
-            <li>تقديم الدعم وخدمة العملاء</li>
-            <li>توفير المنتجات والخدمات المطلوبة</li>
-            <li>تحسين أداء الموقع وتجربة المستخدم</li>
-            <li>إرسال تحديثات الطلبات والإشعارات المتعلقة بالخدمة</li>
-            <li>منع الاحتيال أو أي استخدام غير مصرح به</li>
-            <li>الالتزام بالمتطلبات القانونية والتنظيمية</li>
-          </ul>
-          <h4>3. ملفات تعريف الارتباط (Cookies) وتقنيات التتبع</h4>
-          <ul>
-            <li>حفظ تفضيلات المستخدم</li>
-            <li>تحسين وظائف الموقع</li>
-            <li>تحليل حركة الزوار وأداء الموقع</li>
-            <li>قياس فعالية الحملات الإعلانية</li>
-            <li>توفير تجربة تسوق مخصصة</li>
-            <li>يمكنك التحكم في ملفات تعريف الارتباط أو تعطيلها في أي وقت من خلال إعدادات المتصفح الخاص بك.</li>
-          </ul>
-          <h4>4. خدمات الجهات الخارجية</h4>
-          <ul>
-            <li>مزودي خدمات الدفع الإلكتروني والمحافظ الإلكترونية</li>
-            <li>شركات الشحن والخدمات اللوجستية</li>
-            <li>منصات التحليلات والإحصائيات</li>
-            <li>خدمات التسويق والإعلانات</li>
-            <li>ولا يتم تزويد هذه الجهات إلا بالبيانات اللازمة لأداء الخدمات المطلوبة فقط.</li>
-          </ul>
-          <h4>5. Google Analytics وأدوات الإعلانات</h4>
-          <ul>
-            <li>قد يستخدم موقعنا Google Analytics وأدوات إعلانية أخرى (مثل Meta Pixel) لفهم سلوك المستخدمين وتحسين الأداء التسويقي، وقد تقوم هذه الأدوات بجمع معلومات تقنية غير شخصية مثل: نوع الجهاز، نوع المتصفح، الصفحات التي تمت زيارتها، مدة البقاء داخل الصفحات، ومصادر الزيارات.</li>
-            <li>وتستخدم هذه المنصات ملفات تعريف الارتباط وتقنيات مشابهة لتقديم خدمات التحليل وقياس التحويلات.</li>
-          </ul>
-          <h4>6. حماية البيانات</h4>
-          <ul>
-            <li>نطبق إجراءات وتقنيات مناسبة لحماية المعلومات الشخصية من الوصول غير المصرح به أو التعديل أو الإفصاح أو الإتلاف.</li>
-            <li>ومع ذلك، لا توجد أي وسيلة نقل بيانات عبر الإنترنت أو وسيلة تخزين إلكتروني يمكن اعتبارها آمنة بنسبة 100.</li>
-          </ul>
-          <h4>7. حقوق المستخدم</h4>
-          <ul>
-            <li>الوصول إلى معلوماتك الشخصية المحفوظة لدينا</li>
-            <li>تصحيح أي بيانات غير دقيقة</li>
-            <li>حذف بياناتك الشخصية عندما يكون ذلك مسموحاً قانونياً</li>
-            <li>إلغاء الاشتراك أو سحب الموافقة على الرسائل التسويقية</li>
-          </ul>
-          <h4>8. الروابط الخارجية</h4>
-          <ul>
-            <li>قد يحتوي موقعنا على روابط لمواقع أو تطبيقات تابعة لجهات خارجية (مثل روابط التواصل عبر واتساب أو منصات الدفع)، ولا يتحمل الشيخ للأنظمة الأمنية والحلول الذكية أي مسؤولية عن سياسات الخصوصية أو محتوى تلك المواقع.</li>
-          </ul>
-          <h4>9. التعديلات على سياسة الخصوصية</h4>
-          <ul>
-            <li>قد نقوم بتحديث هذه السياسة من وقت لآخر، وسيتم نشر أي تعديلات على هذه الصفحة مع تحديث تاريخ آخر مراجعة في أعلى الصفحة.</li>
-          </ul>
-          <h4>10. تواصل معنا</h4>
-          <ul>
-            <li>الشيخ للأنظمة الأمنية والحلول الذكية</li>
-            <li>الهاتف / واتساب: 01012033762</li>
-            <li>البريد الإلكتروني: elsheikh.systems.eg@gmail.com</li>
-            <li>الموقع الإلكتروني: https://elsheikhstore.com</li>
-          </ul>
-        `
-      },
-      legal: {
-        title: 'البيانات القانونية آخر تحديث: نوفمبر 2026',
-        html: `
-          <h4>1. المالك والمشغل</h4>
-          <p>موقع ومنصة الشيخ للأنظمة الأمنية والحلول الذكية مملوكة وتُدار بواسطة شركة الشيخ، وهي شركة مسجلة قانونياً:</p>
-          <ul>
-            <li>الاسم التجاري: الشيخ</li>
-            <li>السجل التجاري: رقم 65320</li>
-            <li>رقم التسجيل الضريبي: 23777515</li>
-            <li>الهاتف / واتساب: 01012033762</li>
-            <li>البريد الإلكتروني للتواصل: elsheikh.systems.eg@gmail.com</li>
-          </ul>
-          <h4>2. حقوق النشر والعلامات التجارية</h4>
-          <ul>
-            <li>جميع المحتويات المعروضة على الموقع (بما في ذلك النصوص، الصور، التصاميم، والشعارات) مملوكة أو مرخصة أو نُشرت بتصريح لشركة الشيخ.</li>
-            <li>لا يجوز استخدام أي من هذه المحتويات أو إعادة نشرها بدون إذن خطي مسبق من الشركة.</li>
-          </ul>
-          <h4>3. الشركاء والموردون</h4>
-          <ul>
-            <li>تتعاون الشيخ للأنظمة الأمنية والحلول الذكية مع مجموعة من الموردين بموجب عقود تجارية رسمية.</li>
-            <li>أي إشارات إلى علامات تجارية أخرى لا تعني ملكية أو إدارة تلك العلامات من قبل منصة الشيخ للأنظمة الأمنية والحلول الذكية، وإنما تعبر عن علاقات تجارية عبر الشيخ فقط.</li>
-          </ul>
-          <h4>4. المسؤولية القانونية</h4>
-          <ul>
-            <li>تخلي شركة الشيخ مسؤوليتها عن أي استخدام غير مصرح به للموقع أو إساءة استخدام للخدمات المتوفرة من خلاله بما يخالف القوانين المعمول بها.</li>
-            <li>يتحمل المستخدمون مسؤولية الالتزام بكافة الشروط والأحكام وسياسة الخصوصية أثناء تصفحهم واستخدامهم للمنصة.</li>
-          </ul>
-          <h4>5. القانون الواجب التطبيق والاختصاص القضائي</h4>
-          <ul>
-            <li>تخضع منصة الشيخ للأنظمة الأمنية والحلول الذكية لقوانين جمهورية مصر العربية.</li>
-            <li>في حالة أي نزاع قانوني، تكون المحاكم المصرية هي المختصة بالنظر فيه.</li>
-          </ul>
-          <p style="margin-top:12px; font-weight:700; color:var(--primary-dark);">© 2026 · منصة الشيخ للأنظمة الأمنية والحلول الذكية مملوكة لشركة الشيخ.</p>
-        `
-      }
+      shipping: { title: 'سياسة الشحن والتوصيل آخر تحديث: نوفمبر 2026', html: `<p>في <strong>الشيخ للأنظمة الأمنية والحلول الذكية</strong>، نحرص على توصيل طلباتكم بسرعة وأمان إلى جميع محافظات جمهورية مصر العربية.</p>` },
+      return: { title: 'سياسة الاستبدال والاسترجاع آخر تحديث: نوفمبر 2026', html: `<p>نلتزم في <strong>الشيخ للأنظمة الأمنية والحلول الذكية</strong> بتقديم منتجات أصلية وعالية الجودة.</p>` },
+      warranty: { title: 'سياسة الضمان آخر تحديث: نوفمبر 2026', html: `<p>تُطبق شروط ومدد الضمان حسب طبيعة المنتج والوكيل المعتمد.</p>` },
+      terms: { title: 'شروط الخدمة (الشروط والأحكام) آخر تحديث: نوفمبر 2026', html: `<p>باستخدامك لموقعنا الإلكتروني فإنك توافق على الشروط والأحكام المعتمدة.</p>` },
+      privacy: { title: 'سياسة الخصوصية آخر تحديث: نوفمبر 2026', html: `<p>نُقدّر خصوصية عملائنا ونلتزم بحماية المعلومات الشخصية.</p>` },
+      legal: { title: 'البيانات القانونية آخر تحديث: نوفمبر 2026', html: `<p>منصة الشيخ للأنظمة الأمنية والحلول الذكية مملوكة وتُدار بواسطة شركة الشيخ.</p>` }
     };
 
     const policyModal = document.getElementById('policyModal');
@@ -1248,6 +855,31 @@
 
     function formatEGP(num) {
       return `${Number(num || 0).toLocaleString('en-US')} ج.م`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getStatusInfo(rawStatus) {
+      const status = String(rawStatus || '').trim();
+      const isAvailable = !status || status === 'متوفر' || status === 'متاح';
+      let modifier = '';
+      if (!isAvailable) {
+        if (status.includes('غير متوفر') || status.includes('نفد')) modifier = 'is-out';
+        else modifier = 'is-ask';
+      }
+      return { status, isAvailable, modifier };
+    }
+
+    function getStatusBadgeHTML(rawStatus) {
+      const { status, isAvailable, modifier } = getStatusInfo(rawStatus);
+      if (isAvailable) return '';
+      return `<span class="stock-badge ${modifier}">${escapeHtml(status)}</span>`;
     }
 
     const SITE_BASE_URL = 'https://elsheikhstore.com';
@@ -1310,7 +942,8 @@
       const total = subtotal + SHIPPING_FEE;
       const lines = cart.map((item, i) => {
         const lineTotal = (Number(item.price) || 0) * (Number(item.qty) || 1);
-        return `${(i + 1).toLocaleString('en-US')}. ${item.title} × ${Number(item.qty || 1).toLocaleString('en-US')} = ${formatEGP(lineTotal)}`;
+        const statusSuffix = item.status && item.status !== 'متوفر' && item.status !== 'متاح' ? ` [${item.status}]` : '';
+        return `${(i + 1).toLocaleString('en-US')}. ${item.title}${statusSuffix} × ${Number(item.qty || 1).toLocaleString('en-US')} = ${formatEGP(lineTotal)}`;
       });
       const message = [
         'مرحباً الشيخ للأنظمة الأمنية والحلول الذكية، أرغب في إتمام الطلب التالي:',
@@ -1321,18 +954,15 @@
       ].join('\n');
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     }
-function buildDirectProductWhatsappUrl(product, qty) {
+
+    function buildDirectProductWhatsappUrl(product, qty) {
       const safeQty = Math.max(1, Number(qty) || 1);
       const unitPrice = Number(product.price) || 0;
       const subtotal = unitPrice * safeQty;
       const total = subtotal + SHIPPING_FEE;
 
-      const statusText = String(product.status || product.availability || '').trim();
-      const isUnavailable = Boolean(
-        statusText &&
-        statusText !== 'متوفر' &&
-        statusText !== 'متاح'
-      );
+      const { status: statusText, isAvailable } = getStatusInfo(product.status || product.availability);
+      const isUnavailable = !isAvailable;
 
       const headerLine = isUnavailable
         ? 'مرحباً الشيخ للأنظمة الأمنية والحلول الذكية، أود الاستفسار عن توفر المنتج التالي (أو ترشيح بديل متاح):'
@@ -1371,10 +1001,11 @@ function buildDirectProductWhatsappUrl(product, qty) {
 
       itemsEl.innerHTML = cart.map(item => `
         <div class="cart-item">
-          <img src="${item.image || 'images/logo.png'}" alt="${item.title}" onerror="this.src='images/logo.png'" />
+          <img src="${item.image || 'images/logo.png'}" alt="${escapeHtml(item.title)}" onerror="this.src='images/logo.png'" />
           <div class="cart-item-info">
-            <div class="cart-item-title">${item.title}</div>
+            <div class="cart-item-title">${escapeHtml(item.title)}</div>
             <div class="cart-item-price">${formatEGP(item.price)}</div>
+            ${item.status && item.status !== 'متوفر' && item.status !== 'متاح' ? `<div style="font-size:0.76rem; color:#b45309; font-weight:700;">${escapeHtml(item.status)}</div>` : ''}
             <div class="cart-item-controls">
               <button type="button" class="mini-btn" onclick="changeCartItemQty('${item.id}', -1)">-</button>
               <strong style="padding:0 6px;">${Number(item.qty || 0).toLocaleString('en-US')}</strong>
@@ -1484,12 +1115,14 @@ function buildDirectProductWhatsappUrl(product, qty) {
           .map(s => s.trim())
           .filter(Boolean);
         const numericPrice = Number(String(obj.price || '0').replace(/[^0-9.]/g, '')) || 0;
+        const statusValue = (obj.status || obj.availability || '').trim();
         return {
           id: String(obj.id || `prod-${index + 1}`).trim().replace(/\s+/g, ' '),
           title: (obj.title || '').trim(),
           category: (obj.category || '').trim(),
           sub_category: (obj.sub_category || '').trim(),
           price: numericPrice,
+          status: statusValue,
           short_spec: (obj.short_spec || '').trim(),
           warranty: (obj.warranty || '').trim(),
           description: (obj.description || '').trim(),
@@ -1548,11 +1181,13 @@ function buildDirectProductWhatsappUrl(product, qty) {
       const existing = cart.find(i => normalizeProductId(i.id) === normalizeProductId(product.id));
       if (existing) {
         existing.qty = (Number(existing.qty) || 0) + qty;
+        if (product.status) existing.status = product.status;
       } else {
         cart.push({
           id: product.id,
           title: product.title,
           price: Number(product.price) || 0,
+          status: product.status || '',
           image: (product.images && product.images[0]) || 'images/logo.png',
           qty
         });
@@ -1584,11 +1219,7 @@ function buildDirectProductWhatsappUrl(product, qty) {
       const shareText = `${product.title} - ${formatEGP(product.price)} | الشيخ للأنظمة الأمنية والحلول الذكية`;
       if (navigator.share) {
         try {
-          await navigator.share({
-            title: product.title,
-            text: shareText,
-            url: shareUrl
-          });
+          await navigator.share({ title: product.title, text: shareText, url: shareUrl });
           return;
         } catch (err) {
           if (err && err.name === 'AbortError') return;
@@ -1609,7 +1240,7 @@ function buildDirectProductWhatsappUrl(product, qty) {
             لم يتم العثور على المنتج المطلوب
           </h1>
           <p style="color:var(--muted); margin-bottom:16px;">
-            المعرّف المطلوب: <strong>${requestedId || 'غير محدد'}</strong> — تأكد من تطابق قيمة <code>id</code> في جدول Google Sheets أو <code>products.json</code>.
+            المعرّف المطلوب: <strong>${escapeHtml(requestedId || 'غير محدد')}</strong> — تأكد من تطابق قيمة <code>id</code> في جدول Google Sheets أو <code>products.json</code>.
           </p>
           <a class="btn btn-primary" href="index.html">العودة إلى صفحة المتجر</a>
         </div>
@@ -1625,11 +1256,16 @@ function buildDirectProductWhatsappUrl(product, qty) {
         pre.src = src;
       });
 
-let specsEntries = product.specs && typeof product.specs === 'object' ? Object.entries(product.specs) : [];
-if (product.warranty) {
-  specsEntries = [['الضمان', product.warranty], ...specsEntries];
-}
-      
+      const statusInfo = getStatusInfo(product.status || product.availability);
+      const badgeHTML = getStatusBadgeHTML(product.status || product.availability);
+      const statusNoteHTML = !statusInfo.isAvailable
+        ? `<div class="status-note ${statusInfo.modifier}">حالة التوفر: ${escapeHtml(statusInfo.status)}</div>`
+        : '';
+
+      let specsEntries = product.specs && typeof product.specs === 'object' ? Object.entries(product.specs) : [];
+      if (product.warranty) {
+        specsEntries = [['الضمان', product.warranty], ...specsEntries];
+      }
 
       const rawVideoCell = String(product.video_url || '').trim();
       const videoList = rawVideoCell
@@ -1671,18 +1307,23 @@ if (product.warranty) {
           </div>
         `;
 
+      const directWaLabel = !statusInfo.isAvailable
+        ? 'اسأل عن التوفر عبر واتساب'
+        : 'اطلب الآن عبر واتساب';
+
       document.getElementById('productContainer').innerHTML = `
         <section class="product-layout">
           <div>
             <div class="main-img-box" id="mainImgBox" title="حرّك للتقريب أو اضغط للتكبير الكامل">
-              <img id="mainImg" src="${galleryImgs[0]}" alt="${product.title}" onerror="this.src='images/logo.png'" />
+              ${badgeHTML}
+              <img id="mainImg" src="${galleryImgs[0]}" alt="${escapeHtml(product.title)}" onerror="this.src='images/logo.png'" />
               <span class="zoom-hint">مرّر للتقريب • اضغط للتكبير</span>
             </div>
 
             <div class="thumbs-grid" id="thumbsGrid">
               ${galleryImgs.map((src, idx) => `
                 <button type="button" class="thumb-btn ${idx === 0 ? 'active' : ''}" data-src="${src}">
-                  <img src="${src}" alt="${product.title} - صورة ${idx + 1}" onerror="this.src='images/logo.png'" />
+                  <img src="${src}" alt="${escapeHtml(product.title)} - صورة ${idx + 1}" onerror="this.src='images/logo.png'" />
                 </button>
               `).join('')}
             </div>
@@ -1692,20 +1333,21 @@ if (product.warranty) {
 
           <div>
             <div class="badge-row">
-              <span class="badge">${product.category || 'منتجات'}</span>
+              <span class="badge">${escapeHtml(product.category || 'منتجات')}</span>
               <span class="badge">الشيخ للأنظمة الأمنية والحلول الذكية</span>
             </div>
 
-            <h1 style="font-size:1.45rem; font-weight:900; color:var(--primary-dark);">${product.title}</h1>
+            <h1 style="font-size:1.45rem; font-weight:900; color:var(--primary-dark);">${escapeHtml(product.title)}</h1>
             <div class="price-box">${formatEGP(product.price)}</div>
+            ${statusNoteHTML}
 
-            <p style="margin-bottom:12px;">${product.description || product.short_spec || ''}</p>
+            <p style="margin-bottom:12px;">${escapeHtml(product.description || product.short_spec || '')}</p>
 
             ${specsEntries.length ? `
               <h2 style="font-size:1rem; font-weight:800; color:var(--primary-dark); margin-top:10px;">المواصفات الكاملة</h2>
               <table class="specs-table">
                 <tbody>
-                  ${specsEntries.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('')}
+                  ${specsEntries.map(([k, v]) => `<tr><td>${escapeHtml(k)}</td><td>${escapeHtml(v)}</td></tr>`).join('')}
                 </tbody>
               </table>
             ` : ''}
@@ -1718,7 +1360,7 @@ if (product.warranty) {
               </div>
               <button type="button" class="btn btn-accent" id="addCartBtn">أضف إلى السلة</button>
               <a class="btn btn-success" id="directWaBtn" href="${buildDirectProductWhatsappUrl(product, 1)}" target="_blank" rel="noopener noreferrer">
-                اطلب الآن عبر واتساب
+                ${directWaLabel}
               </a>
               <button type="button" class="btn btn-outline" id="shareProductBtn">مشاركة المنتج</button>
             </div>
