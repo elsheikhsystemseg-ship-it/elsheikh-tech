@@ -1321,22 +1321,36 @@
       ].join('\n');
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     }
-
-    function buildDirectProductWhatsappUrl(product, qty) {
+function buildDirectProductWhatsappUrl(product, qty) {
+      const safeQty = Math.max(1, Number(qty) || 1);
       const unitPrice = Number(product.price) || 0;
-      const subtotal = unitPrice * qty;
+      const subtotal = unitPrice * safeQty;
       const total = subtotal + SHIPPING_FEE;
-      const message = [
-        'مرحباً الشيخ للأنظمة الأمنية والحلول الذكية، أرغب في طلب المنتج التالي:',
+
+      const statusText = String(product.status || product.availability || '').trim();
+      const isUnavailable = Boolean(
+        statusText &&
+        statusText !== 'متوفر' &&
+        statusText !== 'متاح'
+      );
+
+      const headerLine = isUnavailable
+        ? 'مرحباً الشيخ للأنظمة الأمنية والحلول الذكية، أود الاستفسار عن توفر المنتج التالي (أو ترشيح بديل متاح):'
+        : 'مرحباً الشيخ للأنظمة الأمنية والحلول الذكية، أرغب في طلب المنتج التالي:';
+
+      const lines = [
+        headerLine,
         `المنتج: ${product.title}`,
         `الرابط: ${getStaticProductUrl(product.id)}`,
-        `الكمية: ${Number(qty || 1).toLocaleString('en-US')}`,
+        statusText ? `الحالة الحالية: ${statusText}` : null,
+        `الكمية: ${safeQty.toLocaleString('en-US')}`,
         `سعر الوحدة: ${formatEGP(unitPrice)}`,
         `المجموع الفرعي: ${formatEGP(subtotal)}`,
-        `الشحن : ${formatEGP(SHIPPING_FEE)}`,
+        `الشحن: ${formatEGP(SHIPPING_FEE)}`,
         `الإجمالي: ${formatEGP(total)}`
-      ].join('\n');
-      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      ].filter(Boolean);
+
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
     }
 
     function renderCartDrawer() {
