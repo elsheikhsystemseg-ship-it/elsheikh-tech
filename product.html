@@ -201,6 +201,30 @@
       transform: scale(2.1);
     }
 
+    /* شارة الحالة فوق الصورة الرئيسية */
+    .stock-badge {
+      position: absolute;
+      top: 14px;
+      inset-inline-start: 14px; /* تلقائياً يمين في العربي ويسار في الإنجليزي */
+      z-index: 3;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #fff;
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(4px);
+      pointer-events: none; /* حتى لا تمنع ميزة التكبير Zoom */
+    }
+
+    .stock-badge.is-ask {
+      background: #b45309; /* كهرماني: اسأل عن التوفر */
+    }
+
+    .stock-badge.is-out {
+      background: #991b1b; /* أحمر داكن: غير متوفر حالياً */
+    }
     .zoom-hint {
       position: absolute;
       bottom: 10px;
