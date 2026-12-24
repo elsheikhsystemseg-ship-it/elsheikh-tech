@@ -139,6 +139,15 @@
       color: var(--primary-dark);
       border: 1px solid var(--border);
     }
+    .btn-manual {
+      background: #f8fafc;
+      color: var(--primary-dark);
+      border: 1px solid #cbd5e1;
+    }
+    .btn-manual:hover {
+      background: #eef2f6;
+      border-color: var(--primary);
+    }
 
     .cart-trigger-btn {
       background: var(--accent);
@@ -201,7 +210,6 @@
       transform: scale(2.1);
     }
 
-    /* شارة الحالة فوق الصورة الرئيسية */
     .stock-badge {
       position: absolute;
       top: 14px;
@@ -218,13 +226,8 @@
       pointer-events: none;
     }
 
-    .stock-badge.is-ask {
-      background: #b45309;
-    }
-
-    .stock-badge.is-out {
-      background: #991b1b;
-    }
+    .stock-badge.is-ask { background: #b45309; }
+    .stock-badge.is-out { background: #991b1b; }
 
     .status-note {
       display: inline-flex;
@@ -817,6 +820,7 @@
     const SHIPPING_FEE = 250;
     const CURRENCY = 'EGP';
     const CART_KEY = 'elsheikh_cart_v1';
+    const SITE_BASE_URL = 'https://elsheikhstore.com';
 
     const POLICIES_DATA = {
       shipping: { title: 'سياسة الشحن والتوصيل آخر تحديث: نوفمبر 2026', html: `<p>في <strong>الشيخ للأنظمة الأمنية والحلول الذكية</strong>، نحرص على توصيل طلباتكم بسرعة وأمان إلى جميع محافظات جمهورية مصر العربية.</p>` },
@@ -865,6 +869,29 @@
         .replace(/"/g, '&quot;');
     }
 
+    function isManualSpecKey(key) {
+      const k = String(key || '').trim().toLowerCase();
+      return (
+        k === 'manual_url' ||
+        k === 'manual' ||
+        k.includes('دليل المستخدم') ||
+        k.includes('دليل التشغيل') ||
+        k.includes('pdf')
+      );
+    }
+
+    function resolveManualUrl(rawManualUrl) {
+      const val = String(rawManualUrl || '').trim();
+      if (!val) return '';
+      if (/^https:\/\//i.test(val)) return val;
+      if (/^http:\/\//i.test(val)) return val.replace(/^http:\/\//i, 'https://');
+      if (val.startsWith('/')) return `${SITE_BASE_URL}${val}`;
+      const cleanPath = val.replace(/^\.?\//, '');
+      return cleanPath.startsWith('manuals/')
+        ? `${SITE_BASE_URL}/${cleanPath}`
+        : `${SITE_BASE_URL}/manuals/${cleanPath}`;
+    }
+
     function getStatusInfo(rawStatus) {
       const status = String(rawStatus || '').trim();
       const isAvailable = !status || status === 'متوفر' || status === 'متاح';
@@ -881,8 +908,6 @@
       if (isAvailable) return '';
       return `<span class="stock-badge ${modifier}">${escapeHtml(status)}</span>`;
     }
-
-    const SITE_BASE_URL = 'https://elsheikhstore.com';
 
     function getStaticProductUrl(productId) {
       const slug = encodeURIComponent(String(productId || '').trim());
@@ -1086,11 +1111,26 @@
 
     function parseSpecsCell(rawSpecs) {
       if (!rawSpecs) return {};
-      if (typeof rawSpecs === 'object') return rawSpecs;
+      if (typeof rawSpecs === 'object') {
+        const cleanObj = {};
+        Object.entries(rawSpecs).forEach(([k, v]) => {
+          if (!isManualSpecKey(k) && v) cleanObj[k] = v;
+        });
+        return cleanObj;
+      }
       const trimmed = String(rawSpecs).trim();
       if (!trimmed) return {};
       if (trimmed.startsWith('{')) {
-        try { return JSON.parse(trimmed); } catch (_) { return {}; }
+        try {
+          const parsed = JSON.parse(trimmed);
+          const cleanObj = {};
+          Object.entries(parsed).forEach(([k, v]) => {
+            if (!isManualSpecKey(k) && v) cleanObj[k] = v;
+          });
+          return cleanObj;
+        } catch (_) {
+          return {};
+        }
       }
       const obj = {};
       trimmed.split('|').forEach(pair => {
@@ -1098,7 +1138,9 @@
         if (idx > -1) {
           const k = pair.slice(0, idx).trim();
           const v = pair.slice(idx + 1).trim();
-          if (k && v) obj[k] = v;
+          if (k && v && !isManualSpecKey(k) && !/^https?:\/\//i.test(v)) {
+            obj[k] = v;
+          }
         }
       });
       return obj;
@@ -1107,6 +1149,7 @@
     function mapSheetRowsToProducts(rows) {
       if (!rows.length) return [];
       const headers = rows[0].map(h => h.trim().toLowerCase());
+      const queryManual = new URLSearchParams(window.location.search).get('manual') || '';
       return rows.slice(1).map((r, index) => {
         const obj = {};
         headers.forEach((h, idx) => { obj[h] = r[idx] || ''; });
@@ -1116,6 +1159,7 @@
           .filter(Boolean);
         const numericPrice = Number(String(obj.price || '0').replace(/[^0-9.]/g, '')) || 0;
         const statusValue = (obj.status || obj.availability || '').trim();
+        const manualValue = (obj.manual_url || obj.manual || queryManual || '').trim();
         return {
           id: String(obj.id || `prod-${index + 1}`).trim().replace(/\s+/g, ' '),
           title: (obj.title || '').trim(),
@@ -1128,6 +1172,7 @@
           description: (obj.description || '').trim(),
           images: imgs,
           video_url: (obj.video_url || '').trim(),
+          manual_url: manualValue,
           specs: parseSpecsCell(obj.specs)
         };
       }).filter(p => p.title);
@@ -1262,10 +1307,17 @@
         ? `<div class="status-note ${statusInfo.modifier}">حالة التوفر: ${escapeHtml(statusInfo.status)}</div>`
         : '';
 
-      let specsEntries = product.specs && typeof product.specs === 'object' ? Object.entries(product.specs) : [];
+      let specsEntries = product.specs && typeof product.specs === 'object'
+        ? Object.entries(product.specs).filter(([k]) => !isManualSpecKey(k))
+        : [];
       if (product.warranty) {
         specsEntries = [['الضمان', product.warranty], ...specsEntries];
       }
+
+      const manualUrl = resolveManualUrl(product.manual_url);
+      const manualBtnHtml = manualUrl
+        ? `<a class="btn btn-manual" href="${escapeHtml(manualUrl)}" target="_blank" rel="noopener noreferrer" download>تحميل دليل المستخدم (PDF)</a>`
+        : '';
 
       const rawVideoCell = String(product.video_url || '').trim();
       const videoList = rawVideoCell
@@ -1362,6 +1414,7 @@
               <a class="btn btn-success" id="directWaBtn" href="${buildDirectProductWhatsappUrl(product, 1)}" target="_blank" rel="noopener noreferrer">
                 ${directWaLabel}
               </a>
+              ${manualBtnHtml}
               <button type="button" class="btn btn-outline" id="shareProductBtn">مشاركة المنتج</button>
             </div>
           </div>
