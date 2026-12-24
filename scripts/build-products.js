@@ -77,9 +77,23 @@ function resolveImageUrl(rawImages) {
     : `${SITE_URL}/images/${cleanPath}`;
 }
 
+function resolveManualUrl(rawManualUrl) {
+  const val = String(rawManualUrl || '').trim();
+  if (!val) return '';
+  if (/^https:\/\//i.test(val)) return val;
+  if (/^http:\/\//i.test(val)) return val.replace(/^http:\/\//i, 'https://');
+  const cleanPath = val.replace(/^\.?\//, '');
+  return cleanPath.startsWith('manuals/')
+    ? `${SITE_URL}/${cleanPath}`
+    : `${SITE_URL}/manuals/${cleanPath}`;
+}
+
 function buildProductHtml(product) {
   const pageUrl = `${SITE_URL}/products/${product.id}.html`;
-  const appRedirectUrl = `${SITE_URL}/product.html?id=${encodeURIComponent(product.id)}`;
+  const manualUrl = resolveManualUrl(product.manual_url);
+  const appRedirectUrl = manualUrl
+    ? `${SITE_URL}/product.html?id=${encodeURIComponent(product.id)}&manual=${encodeURIComponent(manualUrl)}`
+    : `${SITE_URL}/product.html?id=${encodeURIComponent(product.id)}`;
   const imageUrl = resolveImageUrl(product.images);
   const priceNum = String(product.price || '').replace(/[^\d.]/g, '') || '0';
   const metaDesc = product.short_spec || product.description || product.title;
@@ -105,6 +119,19 @@ function buildProductHtml(product) {
     },
   };
 
+  if (manualUrl) {
+    schemaData.subjectOf = {
+      '@type': 'DigitalDocument',
+      name: `دليل المستخدم - ${product.title}`,
+      url: manualUrl,
+      encodingFormat: 'application/pdf',
+    };
+  }
+
+  const manualButtonHtml = manualUrl
+    ? `<a class="btn btn-manual" href="${escapeHtml(manualUrl)}" target="_blank" rel="noopener noreferrer" download>تحميل دليل المستخدم (PDF)</a>`
+    : '';
+
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -129,7 +156,9 @@ function buildProductHtml(product) {
     body { font-family: system-ui, -apple-system, sans-serif; max-width: 820px; margin: 24px auto; padding: 0 16px; line-height: 1.7; color: #111; }
     img { max-width: 100%; height: auto; border-radius: 10px; }
     .price { font-size: 1.4rem; font-weight: 700; color: #0a7d32; margin: 12px 0; }
-    .btn { display: inline-block; padding: 12px 22px; background: #111; color: #fff; text-decoration: none; border-radius: 8px; margin-top: 12px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .btn { display: inline-block; padding: 12px 22px; background: #111; color: #fff; text-decoration: none; border-radius: 8px; }
+    .btn-manual { background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -139,7 +168,10 @@ function buildProductHtml(product) {
     <div class="price">السعر: ${escapeHtml(priceNum)} جنيه مصري</div>
     <p>${escapeHtml(product.description || product.short_spec)}</p>
     ${product.specs ? `<p><strong>المواصفات والضمان:</strong> ${escapeHtml(product.specs)}</p>` : ''}
-    <a class="btn" href="${escapeHtml(appRedirectUrl)}">عرض تفاصيل المنتج والطلب الآن</a>
+    <div class="actions">
+      <a class="btn" href="${escapeHtml(appRedirectUrl)}">عرض تفاصيل المنتج والطلب الآن</a>
+      ${manualButtonHtml}
+    </div>
   </main>
   <script>
     window.location.replace(${JSON.stringify(appRedirectUrl)});
