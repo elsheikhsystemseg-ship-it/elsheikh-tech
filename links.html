@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الشيخ ستور | روابط التواصل السريعة</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    }
+
+    html, body {
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: #0F2342;
+      color: #F6F3EC;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+    }
+
+    .card {
+      background: #162E54;
+      border: 1.5px solid #C89D54;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 400px;
+      padding: 24px 16px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .logo {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #C89D54;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      color: #F6F3EC;
+      margin-bottom: 6px;
+    }
+
+    p.subtitle {
+      font-size: 0.9rem;
+      color: #D7CEBD;
+      margin-bottom: 20px;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-whatsapp {
+      background-color: #25D366;
+      color: #0B1B30;
+    }
+
+    .btn-store {
+      background-color: #C89D54;
+      color: #0F2342;
+    }
+
+    .btn-email {
+      background-color: #F6F3EC;
+      color: #0F2342;
+    }
+
+    .btn-facebook {
+      background-color: #1877F2;
+      color: #FFFFFF;
+    }
+
+    .copy-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .btn-copy {
+      background-color: #0F2342;
+      color: #F6F3EC;
+      border: 1px solid #C89D54;
+      padding: 11px 10px;
+      font-size: 0.88rem;
+      border-radius: 10px;
+    }
+
+    .toast {
+      min-height: 22px;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #E8C77B;
+      font-weight: 600;
+    }
+
+    .footer {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: #B8C2D1;
+    }
+
+    @media (max-width: 360px) {
+      .copy-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img src="https://raw.githubusercontent.com/elsheikhsystemseg-ship-it/elsheikh-tech/refs/heads/main/images/logo.png" alt="شعار الشيخ" class="logo">
+    <h1>الشيخ ستور</h1>
+    <p class="subtitle">شكراً لطلبك! تواصل معنا أو تصفح متجرنا مباشرة</p>
+
+    <div class="links">
+      <a class="btn btn-whatsapp" href="https://wa.me/201012033762" target="_blank" rel="noopener">
+        تواصل عبر الواتساب
+      </a>
+      <a class="btn btn-store" href="https://elsheikhstore.com/" target="_blank" rel="noopener">
+        زيارة المتجر الإلكتروني
+      </a>
+      <a class="btn btn-email" href="https://mail.google.com/mail/?view=cm&fs=1&to=elsheikh.systems.eg@gmail.com" target="_blank" rel="noopener">
+        مراسلتنا عبر البريد الإلكتروني
+      </a>
+      <a class="btn btn-facebook" href="https://www.facebook.com/profile.php?id=61594937912898" target="_blank" rel="noopener">
+        صفحتنا على فيسبوك
+      </a>
+
+      <div class="copy-row">
+        <button type="button" class="btn-copy" onclick="copyValue('elsheikh.systems.eg@gmail.com', 'تم نسخ البريد الإلكتروني')">
+          نسخ البريد
+        </button>
+        <button type="button" class="btn-copy" onclick="copyValue('01012033762', 'تم نسخ رقم الهاتف')">
+          نسخ الرقم
+        </button>
+      </div>
+    </div>
+
+
+  </main>
+
+  <script>
+    function copyValue(text, message) {
+      const toast = document.getElementById('toast');
+      const showMsg = (msg) => {
+        toast.textContent = msg;
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
+          toast.textContent = '';
+        }, 2500);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(() => showMsg(message))
+          .catch(() => fallbackCopy(text, showMsg));
+      } else {
+        fallbackCopy(text, showMsg);
+      }
+    }
+
+    function fallbackCopy(text, showMsg) {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.focus();
+      area.select();
+      try {
+        document.execCommand('copy');
+        showMsg('تم النسخ بنجاح');
+      } catch (e) {
+        showMsg('تعذر النسخ تلقائياً');
+      }
+      document.body.removeChild(area);
+    }
+  </script>
+</body>
+</html>
