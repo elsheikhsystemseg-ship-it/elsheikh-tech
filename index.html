@@ -458,6 +458,21 @@
     .stock-badge.is-ask { background: #b45309; }
     .stock-badge.is-out { background: #991b1b; }
 
+    .offer-badge {
+      position: absolute;
+      top: 10px;
+      inset-inline-end: 10px;
+      z-index: 2;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #fff;
+      background: var(--accent);
+      pointer-events: none;
+    }
+
     .product-content {
       padding: 13px;
       display: flex;
@@ -1001,6 +1016,11 @@
     const CURRENCY = 'EGP';
     const CART_KEY = 'elsheikh_cart_v1';
 
+    const LANDING_PAGE_OVERRIDES = {
+      'seraj-motion-sensor-light-18w': 'https://elsheikhstore.com/lp/seraj-motion-sensor-light-18w.html',
+      'seraj-round-18w': 'https://elsheikhstore.com/lp/seraj-motion-sensor-light-18w.html'
+    };
+
     const CATEGORY_CUSTOM_IMAGES = {
       'الحلول الذكية': 'images/smart-home.webp',
       'أنظمة الأمن': 'images/security.webp',
@@ -1438,6 +1458,30 @@
         .replace(/"/g, '&quot;');
     }
 
+    function isSafeOfferUrl(rawUrl) {
+      const val = String(rawUrl || '').trim();
+      if (!val) return false;
+      return /^https:\/\//i.test(val) || val.startsWith('/');
+    }
+
+    function isOfferActive(product) {
+      const rawFlag = String(product?.offer_active ?? '').trim().toLowerCase();
+      return ['true', '1', 'yes', 'on', 'نعم', 'مفعل', 'مفعّل'].includes(rawFlag);
+    }
+
+    function getProductOfferUrl(product) {
+      if (!isOfferActive(product)) return '';
+      const sheetUrl = String(product?.offer_url || product?.landing_page_url || '').trim();
+      if (isSafeOfferUrl(sheetUrl)) return sheetUrl;
+      const key = normalizeProductId(product?.id);
+      const overrideUrl = LANDING_PAGE_OVERRIDES[key] || '';
+      return isSafeOfferUrl(overrideUrl) ? overrideUrl : '';
+    }
+
+    function getOfferBadgeHTML(product) {
+      return getProductOfferUrl(product) ? '<span class="offer-badge">عرض خاص</span>' : '';
+    }
+
     function getStatusBadgeHTML(rawStatus) {
       const status = String(rawStatus || '').trim();
       if (!status || status === 'متوفر' || status === 'متاح') return '';
@@ -1531,6 +1575,8 @@
           description: (obj.description || '').trim(),
           images: imgs,
           video_url: (obj.video_url || '').trim(),
+          offer_url: (obj.offer_url || obj.landing_page_url || '').trim(),
+          offer_active: (obj.offer_active || '').trim(),
           specs: parseSpecsCell(obj.specs)
         };
       }).filter(p => p.title);
@@ -1671,10 +1717,12 @@
       const subLabel = p.sub_category ? ` • ${p.sub_category}` : '';
       const detailHref = `products/${encodeURIComponent(p.id)}.html`;
       const badgeHTML = getStatusBadgeHTML(p.status || p.availability);
+      const offerBadgeHTML = getOfferBadgeHTML(p);
       return `
         <article class="product-card">
           <div class="product-img-wrap">
             ${badgeHTML}
+            ${offerBadgeHTML}
             <a class="product-thumb" href="${detailHref}">
               <img src="${img}" alt="${escapeHtml(p.title)}" loading="lazy" onerror="this.src='images/logo.png'" />
             </a>
