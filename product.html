@@ -822,6 +822,11 @@
     const CART_KEY = 'elsheikh_cart_v1';
     const SITE_BASE_URL = 'https://elsheikhstore.com';
 
+    const LANDING_PAGE_OVERRIDES = {
+      'seraj-motion-sensor-light-18w': 'https://elsheikhstore.com/lp/seraj-motion-sensor-light-18w.html',
+      'seraj-round-18w': 'https://elsheikhstore.com/lp/seraj-motion-sensor-light-18w.html'
+    };
+
     const POLICIES_DATA = {
       shipping: { title: 'سياسة الشحن والتوصيل آخر تحديث: نوفمبر 2026', html: `<p>في <strong>الشيخ للأنظمة الأمنية والحلول الذكية</strong>، نحرص على توصيل طلباتكم بسرعة وأمان إلى جميع محافظات جمهورية مصر العربية.</p>` },
       return: { title: 'سياسة الاستبدال والاسترجاع آخر تحديث: نوفمبر 2026', html: `<p>نلتزم في <strong>الشيخ للأنظمة الأمنية والحلول الذكية</strong> بتقديم منتجات أصلية وعالية الجودة.</p>` },
@@ -867,6 +872,26 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+    }
+
+    function isSafeOfferUrl(rawUrl) {
+      const val = String(rawUrl || '').trim();
+      if (!val) return false;
+      return /^https:\/\//i.test(val) || val.startsWith('/');
+    }
+
+    function isOfferActive(product) {
+      const rawFlag = String(product?.offer_active ?? '').trim().toLowerCase();
+      return ['true', '1', 'yes', 'on', 'نعم', 'مفعل', 'مفعّل'].includes(rawFlag);
+    }
+
+    function getProductOfferUrl(product) {
+      if (!isOfferActive(product)) return '';
+      const sheetUrl = String(product?.offer_url || product?.landing_page_url || '').trim();
+      if (isSafeOfferUrl(sheetUrl)) return sheetUrl;
+      const key = normalizeProductId(product?.id);
+      const overrideUrl = LANDING_PAGE_OVERRIDES[key] || '';
+      return isSafeOfferUrl(overrideUrl) ? overrideUrl : '';
     }
 
     function isManualSpecKey(key) {
@@ -1173,6 +1198,8 @@
           images: imgs,
           video_url: (obj.video_url || '').trim(),
           manual_url: manualValue,
+          offer_url: (obj.offer_url || obj.landing_page_url || '').trim(),
+          offer_active: (obj.offer_active || '').trim(),
           specs: parseSpecsCell(obj.specs)
         };
       }).filter(p => p.title);
@@ -1319,6 +1346,11 @@
         ? `<a class="btn btn-manual" href="${escapeHtml(manualUrl)}" target="_blank" rel="noopener noreferrer" download>تحميل دليل المستخدم (PDF)</a>`
         : '';
 
+      const offerUrl = getProductOfferUrl(product);
+      const offerBtnHtml = offerUrl
+        ? `<a class="btn btn-accent" id="offerBtn" href="${escapeHtml(offerUrl)}" target="_blank" rel="noopener noreferrer">العروض المتاحة</a>`
+        : '';
+
       const rawVideoCell = String(product.video_url || '').trim();
       const videoList = rawVideoCell
         ? rawVideoCell.split(/[\n,]+/).map(u => u.trim()).filter(Boolean)
@@ -1416,6 +1448,7 @@
               </a>
               ${manualBtnHtml}
               <button type="button" class="btn btn-outline" id="shareProductBtn">مشاركة المنتج</button>
+              ${offerBtnHtml}
             </div>
           </div>
         </section>
