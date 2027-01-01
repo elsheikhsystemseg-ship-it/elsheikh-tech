@@ -5,6 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>الشيخ للأنظمة الأمنية والحلول الذكية - كشاف سراج الليد 18 واط بحساس حركة</title>
     <meta name="description" content="اطلب كشاف سراج الليد 18 واط الأصلي بحساس حركة ذكي، إضاءة بيضاء 1620 لومن 6500K، مقاوم للماء والرطوبة، وضمان سنتين ضد عيوب الصناعة. التوصيل لجميع المحافظات .">
+    <link rel="canonical" href="https://elsheikhstore.com/lp/seraj-motion-sensor-light-18w">
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="product">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:site_name" content="الشيخ للأنظمة الأمنية والحلول الذكية">
+    <meta property="og:title" content="كشاف سراج الليد 18 واط بحساس حركة | الشيخ ستور">
+    <meta property="og:description" content="اطلب كشاف سراج الليد 18 واط الأصلي بحساس حركة ذكي، إضاءة بيضاء 1620 لومن 6500K، مقاوم للماء والرطوبة، وضمان سنتين ضد عيوب الصناعة.">
+    <meta property="og:url" content="https://elsheikhstore.com/lp/seraj-motion-sensor-light-18w">
+    <meta property="og:image" content="https://raw.githubusercontent.com/elsheikhsystemseg-ship-it/elsheikh-tech/refs/heads/main/images/seraj-round-18w1.webp">
+    <meta property="product:price:amount" content="460">
+    <meta property="product:price:currency" content="EGP">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -23,10 +35,16 @@
         t.src=v;s=b.getElementsByTagName(e)[0];
         s.parentNode.insertBefore(t,s)}(window, document,'script',
         'https://connect.facebook.net/en_US/fbevents.js');
+
+        const PRODUCT_ID = 'seraj-motion-sensor-light-18w';
+        const PRODUCT_NAME = 'كشاف سراج الليد 18 واط بحساس حركة';
+
         fbq('init', '2593953414436192');
         fbq('track', 'PageView');
         fbq('track', 'ViewContent', {
-            content_name: 'كشاف سراج الليد 18 واط بحساس حركة',
+            content_ids: [PRODUCT_ID],
+            contents: [{ id: PRODUCT_ID, quantity: 1, item_price: 460 }],
+            content_name: PRODUCT_NAME,
             content_type: 'product',
             value: 460,
             currency: 'EGP'
@@ -45,8 +63,43 @@
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
         gtag('config', 'G-PMT7CG9FER');
+        gtag('event', 'view_item', {
+            currency: 'EGP',
+            value: 460,
+            items: [{
+                item_id: 'seraj-motion-sensor-light-18w',
+                item_name: 'كشاف سراج الليد 18 واط بحساس حركة',
+                price: 460,
+                quantity: 1
+            }]
+        });
     </script>
     <!-- End GA4 -->
+
+    <!-- Schema.org Product JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "Product",
+      "name": "كشاف سراج الليد 18 واط بحساس حركة",
+      "image": [
+        "https://raw.githubusercontent.com/elsheikhsystemseg-ship-it/elsheikh-tech/refs/heads/main/images/seraj-round-18w1.webp"
+      ],
+      "description": "اطلب كشاف سراج الليد 18 واط الأصلي بحساس حركة ذكي، إضاءة بيضاء 1620 لومن 6500K، مقاوم للماء والرطوبة، وضمان سنتين ضد عيوب الصناعة.",
+      "sku": "seraj-motion-sensor-light-18w",
+      "brand": {
+        "@type": "Brand",
+        "name": "الشيخ للأنظمة الأمنية والحلول الذكية"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://elsheikhstore.com/lp/seraj-motion-sensor-light-18w",
+        "priceCurrency": "EGP",
+        "price": "460",
+        "availability": "https://schema.org/InStock"
+      }
+    }
+    </script>
 
     <style>
         body {
@@ -211,7 +264,7 @@
 
                     <label data-shape-card class="shape-card cursor-pointer border-2 border-gray-300 bg-gray-100 rounded-xl p-3 flex items-center justify-between gap-3 transition hover:border-amber-600">
                         <div class="flex items-center gap-3 min-w-0">
-                            <input type="radio" name="shape" value=""الشكل المستطيل (البيضاوي)" onchange="syncShapeSelection()" class="w-4 h-4 accent-amber-600 shrink-0">
+                            <input type="radio" name="shape" value="الشكل المستطيل (البيضاوي)" onchange="syncShapeSelection()" class="w-4 h-4 accent-amber-600 shrink-0">
                             <div class="min-w-0">
                                 <span class="block text-[11px] font-bold text-gray-600">اختر الشكل</span>
                                 <span class="text-base font-black text-gray-900 block truncate">الشكل المستطيل (البيضاوي)</span>
@@ -231,7 +284,7 @@
                     <div class="space-y-2.5">
                         <label class="flex items-center justify-between p-3.5 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-amber-600 transition">
                             <div class="flex items-center gap-3">
-                                <input type="radio" name="quantity" value="1" checked onchange="calculateTotal()" class="w-4 h-4 accent-amber-600">
+                                <input type="radio" name="quantity" value="1" checked onchange="calculateTotal(); trackAddToCart();" class="w-4 h-4 accent-amber-600">
                                 <div>
                                     <span class="font-bold text-gray-900 block">قطعة واحدة (18 واط)</span>
                                     <span class="text-xs text-gray-500">مثالية لتجربة قوة الإضاءة والحساس</span>
@@ -242,7 +295,7 @@
 
                         <label class="flex items-center justify-between p-3.5 border-2 border-amber-300 bg-amber-50/60 rounded-xl cursor-pointer hover:border-amber-600 transition">
                             <div class="flex items-center gap-3">
-                                <input type="radio" name="quantity" value="2" onchange="calculateTotal()" class="w-4 h-4 accent-amber-600">
+                                <input type="radio" name="quantity" value="2" onchange="calculateTotal(); trackAddToCart();" class="w-4 h-4 accent-amber-600">
                                 <div>
                                     <div class="flex flex-wrap items-center gap-1.5">
                                         <span class="font-bold text-gray-900">قطعتان (18 واط)</span>
@@ -256,7 +309,7 @@
 
                         <label class="flex items-center justify-between p-3.5 border-2 border-red-300 bg-red-50/40 rounded-xl cursor-pointer hover:border-red-500 transition">
                             <div class="flex items-center gap-3">
-                                <input type="radio" name="quantity" value="3" onchange="calculateTotal()" class="w-4 h-4 accent-red-600">
+                                <input type="radio" name="quantity" value="3" onchange="calculateTotal(); trackAddToCart();" class="w-4 h-4 accent-red-600">
                                 <div>
                                     <div class="flex flex-wrap items-center gap-1.5">
                                         <span class="font-bold text-gray-900">3 قطع (18 واط)</span>
@@ -446,7 +499,7 @@
 
     <!-- Footer -->
     <footer class="bg-gray-900 text-gray-400 py-6 px-4 text-center text-xs">
-        <p class="font-bold text-white mb-1">الشيخ للأنظمة الأمنية والحلول الذكية © 2026</p>
+        <p class="font-bold text-white mb-1">الشيخ للأنظمة الأمنية والحلول الذكية © 2027</p>
         <p class="mb-2">الشحن متاح لجميع محافظات الجمهورية  — الدفع عند الاستلام</p>
         <a href="https://elsheikhstore.com" class="text-amber-400 hover:text-amber-300 font-bold underline">زيارة الموقع الرئيسي elsheikhstore.com</a>
     </footer>
@@ -526,6 +579,30 @@
             }
         }
 
+        function trackAddToCart() {
+            const qty = parseInt(document.querySelector('input[name="quantity"]:checked').value, 10);
+            const pkg = PACKAGES[qty];
+            const shape = getSelectedShape();
+
+            if (typeof fbq === 'function') {
+                fbq('track', 'AddToCart', {
+                    content_ids: [PRODUCT_ID],
+                    contents: [{ id: PRODUCT_ID, quantity: qty, item_price: pkg.price / qty }],
+                    content_name: `${PRODUCT_NAME} (${shape})`,
+                    content_type: 'product',
+                    value: pkg.price,
+                    currency: 'EGP'
+                });
+            }
+            if (typeof gtag === 'function') {
+                gtag('event', 'add_to_cart', {
+                    currency: 'EGP',
+                    value: pkg.price,
+                    items: [{ item_id: PRODUCT_ID, item_name: `${PRODUCT_NAME} (${shape})`, quantity: qty, price: pkg.price / qty }]
+                });
+            }
+        }
+
         function sendToWhatsApp(e) {
             e.preventDefault();
 
@@ -546,8 +623,20 @@
 
             if (typeof fbq === 'function') {
                 fbq('track', 'InitiateCheckout', {
+                    content_ids: [PRODUCT_ID],
                     content_name: `كشاف سراج الليد 18 واط (${shape})`,
                     num_items: qty,
+                    value: total,
+                    currency: 'EGP'
+                });
+                fbq('track', 'Lead', {
+                    content_ids: [PRODUCT_ID],
+                    content_name: `كشاف سراج الليد 18 واط (${shape})`,
+                    value: total,
+                    currency: 'EGP'
+                });
+                fbq('track', 'Contact', {
+                    content_name: `كشاف سراج الليد 18 واط (${shape})`,
                     value: total,
                     currency: 'EGP'
                 });
@@ -556,7 +645,12 @@
                 gtag('event', 'begin_checkout', {
                     currency: 'EGP',
                     value: total,
-                    items: [{ item_name: `كشاف سراج الليد 18 واط (${shape})`, quantity: qty, price: pkg.price }]
+                    items: [{ item_id: PRODUCT_ID, item_name: `كشاف سراج الليد 18 واط (${shape})`, quantity: qty, price: pkg.price }]
+                });
+                gtag('event', 'generate_lead', {
+                    currency: 'EGP',
+                    value: total,
+                    items: [{ item_id: PRODUCT_ID, item_name: `كشاف سراج الليد 18 واط (${shape})`, quantity: qty, price: pkg.price }]
                 });
             }
 
@@ -579,7 +673,7 @@
 - العنوان: ${address}`;
 
             const whatsappUrl = `https://wa.me/201012033762?text=${encodeURIComponent(message)}`;
-            window.open(whatsappUrl, '_blank');
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
         }
 
         syncShapeSelection();
